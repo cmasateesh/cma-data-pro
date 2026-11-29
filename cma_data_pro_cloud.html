@@ -1,0 +1,4393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMA Data Pro Cloud — Indian Banking CMA Software &amp; Client Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-bright: #10b981;
+    --emerald-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    font-size: 13px;
+    min-height: 100vh;
+  }
+
+  .num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ================= COMMON BUTTONS ================= */
+  button, .btn-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    text-decoration: none;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+  .btn-emerald { background: #059669; color: #fff; }
+  .btn-emerald:hover:not(:disabled) { background: #047857; }
+  .btn-navy { background: #0f172a; color: #fff; }
+  .btn-navy:hover:not(:disabled) { background: #1e293b; }
+  .btn-slate { background: #334155; color: #f8fafc; border-color: #475569; }
+  .btn-slate:hover:not(:disabled) { background: #475569; }
+  .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+  .btn-danger-soft { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+  .btn-danger-soft:hover:not(:disabled) { background: #ffe4e6; }
+  .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+  .btn-lg { padding: 11px 22px; font-size: 14px; border-radius: 8px; }
+
+  /* ================= SAAS LANDING & AUTH VIEW ================= */
+  .landing-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  }
+
+  .saas-nav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .saas-nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .saas-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .saas-logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.5px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  .saas-logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+  }
+
+  .saas-logo-text span {
+    color: #2563eb;
+  }
+
+  .hero-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .hero-section {
+      grid-template-columns: 1fr;
+      padding: 28px 18px 40px;
+    }
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .hero-title {
+      font-size: 28px;
+    }
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, #1d4ed8, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 540px) {
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .feature-item {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 9px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .feature-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+
+  .feature-item strong {
+    display: block;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .feature-item span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* Auth Card */
+  .auth-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .auth-tab {
+    padding: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+  }
+
+  .auth-tab.active {
+    background: #ffffff;
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+  }
+
+  .auth-body {
+    padding: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+
+  .form-group label span.req {
+    color: var(--rose);
+  }
+
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .input-wrap:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .input-prefix {
+    padding: 9px 11px;
+    background: #f1f5f9;
+    border-right: 1px solid var(--border-light);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    outline: none;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--navy);
+    background: transparent;
+  }
+
+  .auth-error {
+    background: var(--rose-soft);
+    border: 1px solid #fecdd3;
+    color: var(--rose);
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  .auth-error.show {
+    display: block;
+  }
+
+  /* ================= PORTAL TOPBAR & CLIENT DASHBOARD ================= */
+  .portal-bar {
+    background: #0b1120;
+    color: #f8fafc;
+    padding: 8px 20px;
+    border-bottom: 1px solid #1e293b;
+    font-size: 12px;
+  }
+
+  .portal-bar-inner {
+    max-width: 1640px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .user-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #064e3b;
+    font-weight: 800;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dashboard-container {
+    max-width: 1340px;
+    margin: 24px auto;
+    padding: 0 20px 48px;
+  }
+
+  .dash-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .client-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+  }
+
+  .client-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+
+  .client-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: #93c5fd;
+  }
+
+  .client-card-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  /* ================= CMA WORKSPACE STYLES (PRESERVED & REFINED) ================= */
+  header.cma-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 20px;
+    border-bottom: 1px solid #334155;
+  }
+
+  .header-top {
+    max-width: 1640px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: #10b981;
+    color: #064e3b;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .brand p {
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meta-bar {
+    background: var(--navy-light);
+    padding: 10px 20px;
+    border-bottom: 1px solid #334155;
+  }
+
+  .meta-grid {
+    max-width: 1640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    align-items: center;
+  }
+
+  .meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .meta-field label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+
+  .meta-field input, .meta-field select {
+    background: #0f172a;
+    border: 1px solid #475569;
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+
+  .meta-field input:focus, .meta-field select:focus {
+    outline: none;
+    border-color: #38bdf8;
+  }
+
+  .kpi-strip {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+  }
+
+  .kpi-container {
+    max-width: 1640px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .kpi-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .kpi-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .kpi-pill span.lbl { color: var(--text-muted); font-weight: 500; }
+  .kpi-pill span.val { font-weight: 700; color: var(--navy); }
+  .kpi-pill.ok { background: var(--emerald-soft); border-color: #a7f3d0; }
+  .kpi-pill.ok span.val { color: var(--emerald); }
+  .kpi-pill.err { background: var(--rose-soft); border-color: #fecdd3; }
+  .kpi-pill.err span.val { color: var(--rose); }
+
+  .tabs-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .tabs-inner {
+    max-width: 1640px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 7px 0;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    background: var(--surface-alt);
+    color: var(--navy);
+  }
+
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  main.cma-main {
+    max-width: 1640px;
+    margin: 16px auto;
+    padding: 0 20px 40px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 12px 16px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-header h2 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .card-header p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .swatch-edit { background: var(--amber-soft); border: 1px solid var(--amber-border); }
+  .swatch-link { background: var(--emerald-soft); border: 1px solid #6ee7b7; }
+  .swatch-calc { background: #eff6ff; border: 1px solid #bfdbfe; }
+
+  .table-wrap {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  table.cma-grid {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1060px;
+    font-size: 12.5px;
+  }
+
+  table.cma-grid th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+    padding: 8px 10px;
+    text-align: right;
+    border: 1px solid #334155;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  table.cma-grid th:first-child {
+    text-align: left;
+    min-width: 280px;
+    position: sticky;
+    left: 0;
+    z-index: 15;
+    background: var(--navy);
+  }
+
+  .yr-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-top: 3px;
+  }
+
+  .yr-aud { background: #fef3c7; color: #92400e; }
+  .yr-est { background: #e0f2fe; color: #075985; }
+  .yr-prj { background: #d1fae5; color: #065f46; }
+
+  table.cma-grid td {
+    padding: 5px 9px;
+    border: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+
+  table.cma-grid td:first-child {
+    position: sticky;
+    left: 0;
+    background: inherit;
+    z-index: 5;
+    border-right: 2px solid var(--border);
+  }
+
+  tr.r-norm { background: #ffffff; }
+  tr.r-norm:hover { background: #f8fafc; }
+  tr.r-sec { background: #e2e8f0; font-weight: 700; color: var(--navy); }
+  tr.r-sub { background: #f1f5f9; font-weight: 700; color: var(--navy); }
+  tr.r-tot { background: #dbeafe; font-weight: 700; color: #1e3a8a; }
+  tr.r-link { background: var(--emerald-soft); color: #064e3b; font-weight: 600; }
+
+  td.val-cell {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input.grid-input {
+    width: 100%;
+    text-align: right;
+    padding: 4px 6px;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 12.5px;
+    color: var(--navy);
+  }
+
+  input.grid-input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  }
+
+  .facility-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+
+  .facility-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+  }
+
+  .param-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .param-item label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .param-item input, .param-item select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--amber-soft);
+    font-size: 12.5px;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .param-item input:focus, .param-item select:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--primary);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 10px;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  .modal-head {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-foot {
+    padding: 10px 16px;
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.25);
+    z-index: 200;
+    display: none;
+  }
+
+  .toast.show { display: block; }
+
+  .tally-ok { color: var(--emerald); font-weight: 700; background: var(--emerald-soft) !important; }
+  .tally-err { color: var(--rose); font-weight: 700; background: var(--rose-soft) !important; }
+
+  .hidden { display: none !important; }
+
+  /* Dedicated Print / PDF Header */
+  .pdf-print-header {
+    display: none;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pdf-print-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .pdf-client-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+  }
+
+  .pdf-client-sub {
+    font-size: 11px;
+    color: #334155;
+    margin-top: 2px;
+  }
+
+  .pdf-sheet-badge {
+    text-align: right;
+    font-size: 11px;
+    color: #0f172a;
+  }
+
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body { background: #fff; font-size: 9.5px; }
+    .portal-bar, header.cma-header, .meta-bar, .kpi-strip, .tabs-bar, .legend-bar, .no-print { display: none !important; }
+    .pdf-print-header { display: block !important; page-break-after: avoid; break-after: avoid; margin-bottom: 8px; padding-bottom: 6px; }
+    main.cma-main { margin: 0; padding: 0; max-width: 100%; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; margin-bottom: 8px; page-break-inside: auto; break-inside: auto; }
+    .card-header { background: #f8fafc !important; padding: 6px 10px !important; page-break-after: avoid; break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .table-wrap { overflow: visible !important; }
+    table.cma-grid { min-width: 100%; width: 100%; font-size: 9px; page-break-before: avoid; break-before: avoid; }
+    table.cma-grid thead { display: table-header-group; }
+    table.cma-grid tr { page-break-inside: avoid; break-inside: avoid; }
+    table.cma-grid th { background: #0f172a !important; color: #fff !important; padding: 4px 5px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: static !important; }
+    table.cma-grid td { padding: 2.5px 5px !important; position: static !important; }
+    tr.r-sec, tr.r-sub, tr.r-tot, tr.r-link { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    input.grid-input, select { border: none !important; background: transparent !important; padding: 0 !important; font-size: 9px !important; appearance: none; -webkit-appearance: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================================
+     VIEW 1: SAAS LANDING PAGE & MANDATORY ACCOUNT REGISTRATION / LOGIN GATE
+============================================================================ -->
+<div id="landingAuthView" class="landing-wrapper">
+  <nav class="saas-nav">
+    <div class="saas-nav-inner">
+      <div class="saas-logo">
+        <div class="saas-logo-icon">CMA</div>
+        <div class="saas-logo-text">CMA Data Pro <span>Cloud</span></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:12px; color:#475569; font-weight:600; display:none;" class="sm-show">For CAs, Finance Consultants &amp; SMEs</span>
+        <button type="button" class="btn-outline btn-sm" onclick="switchAuthMode('login')">Sign In</button>
+        <button type="button" class="btn-primary btn-sm" onclick="switchAuthMode('register')">Create Free Account</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div>
+      <div class="hero-pill">🇮🇳 Built for Indian Banks, CAs &amp; MSME Project Finance</div>
+      <h1 class="hero-title">Bank-Ready 7-Year <span>CMA Reports</span> in Minutes, Just Like ClearTax.</h1>
+      <p class="hero-desc">
+        Create your cloud workspace to prepare, auto-tally, and export complete Credit Monitoring Arrangement (CMA) projections for SBI, HDFC, ICICI, PNB, Bank of Baroda &amp; all PSU/Private Banks.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div>
+            <strong>7-Year Linked Financial Engine</strong>
+            <span>1 Audited + 1 Estimated + 5 Projected years with auto-linked P&amp;L, BS &amp; Cash Flow.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div>
+            <strong>Term Loan &amp; OD/CC Schedules</strong>
+            <span>EMI &amp; Fixed Principal amortization, moratorium, CMLTD split &amp; interest linking.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div>
+            <strong>Forms I–V, MPBF &amp; DSCR</strong>
+            <span>Tandon Committee Method I &amp; II MPBF, Fund Flow, AS-3 Cash Flow &amp; DSCR ratios.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div>
+            <strong>Multi-Client Cloud &amp; Excel/PDF</strong>
+            <span>Manage unlimited client CMA files under your account and export 8-sheet Excel &amp; PDF.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; font-size:12px; color:#64748b;">
+        <span>🔒 Account-protected Cloud Workspace</span>
+        <span>•</span>
+        <span>📊 Multi-Sheet Excel (.xls) Export</span>
+        <span>•</span>
+        <span>⚡ Auto-Tally Balance Sheet</span>
+      </div>
+    </div>
+
+    <!-- Mandatory Registration & Login Form Card -->
+    <div class="auth-card" id="authBox">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabRegister" onclick="switchAuthMode('register')">Create Account</button>
+        <button type="button" class="auth-tab" id="tabLogin" onclick="switchAuthMode('login')">Sign In</button>
+      </div>
+
+      <div class="auth-body">
+        <div id="authErrorBox" class="auth-error"></div>
+
+        <!-- REGISTRATION FORM -->
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div style="margin-bottom:14px;">
+            <h2 style="font-size:17px; font-weight:800; color:var(--navy);">Create Your CMA Cloud Account</h2>
+            <p style="font-size:12px; color:var(--text-muted);">Register with your Name, Mobile Number, and Email ID to access the software.</p>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="text" id="regName" class="form-input" placeholder="e.g. CA Rajesh Sharma" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mobile Number (10-Digit Indian Mobile) <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-prefix">+91</span>
+              <input type="tel" id="regMobile" class="form-input" placeholder="9876543210" maxlength="10" pattern="[6-9][0-9]{9}" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email ID <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="email" id="regEmail" class="form-input" placeholder="rajesh@cafirm.in" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Create Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="password" id="regPassword" class="form-input" placeholder="Minimum 6 characters" minlength="6" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>CA Firm / Company Name (Optional)</label>
+            <div class="input-wrap">
+              <input type="text" id="regFirm" class="form-input" placeholder="e.g. Sharma & Associates">
+            </div>
+          </div>
+
+          <button type="submit" id="btnRegisterSubmit" class="btn-primary btn-lg" style="width:100%; margin-top:4px;">
+            Create Account &amp; Launch CMA Software →
+          </button>
+
+          <p style="font-size:11px; color:#64748b; text-align:center; margin-top:12px;">
+            Already have an account? <a href="javascript:void(0)" onclick="switchAuthMode('login')" style="color:#2563eb; font-weight:700;">Sign in here</a>
+          </p>
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="hidden" onsubmit="handleLogin(event)">
+          <div style="margin-bottom:14px;">
+            <h2 style="font-size:17px; font-weight:800; color:var(--navy);">Welcome Back</h2>
+            <p style="font-size:12px; color:var(--text-muted);">Sign in with your registered Email ID or Mobile Number.</p>
+          </div>
+
+          <div class="form-group">
+            <label>Registered Email ID or 10-Digit Mobile Number <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="text" id="loginIdentifier" class="form-input" placeholder="e.g. rajesh@cafirm.in or 9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+            </div>
+          </div>
+
+          <button type="submit" id="btnLoginSubmit" class="btn-primary btn-lg" style="width:100%; margin-top:4px;">
+            Sign In to My CMA Workspace →
+          </button>
+
+          <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-light); text-align:center;">
+            <button type="button" class="btn-outline btn-sm" style="width:100%;" onclick="loginDemoAccount()">
+              ⚡ Instant Demo Login (Sample CA Account)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================================
+     AUTHENTICATED TOP PORTAL BAR (VISIBLE IN DASHBOARD & CMA EDITOR)
+============================================================================ -->
+<div id="portalTopBar" class="portal-bar hidden no-print">
+  <div class="portal-bar-inner">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <strong style="font-size:13.5px; color:#fff; letter-spacing:-0.2px;">CMA Data Pro <span style="color:#38bdf8;">Cloud</span></strong>
+      <button type="button" id="btnSwitchDashboard" class="btn-slate btn-sm" onclick="openClientDashboard()">
+        📁 My Client CMA Files (<span id="clientCountBadge">1</span>)
+      </button>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <div class="user-chip">
+        <div class="user-avatar" id="userAvatarInitials">CA</div>
+        <div>
+          <span style="font-weight:700; color:#fff;" id="userDisplayName">User</span>
+          <span style="color:#94a3b8; margin-left:6px;" id="userDisplayContact"></span>
+        </div>
+      </div>
+      <button type="button" class="btn-danger-soft btn-sm" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================================
+     VIEW 2: CLEARTAX-STYLE MULTI-CLIENT WORKSPACE DASHBOARD
+============================================================================ -->
+<div id="clientDashboardView" class="dashboard-container hidden">
+  <div class="dash-header">
+    <div>
+      <h2 style="font-size:21px; font-weight:800; color:var(--navy);">My Client CMA Filings &amp; Projects</h2>
+      <p style="font-size:13px; color:var(--text-muted);">Select a client CMA file to open in the 7-Year Financial Modeler, or create a new client project.</p>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <label class="btn-outline btn-label">
+        📂 Import Client (.json)
+        <input type="file" id="dashJsonLoader" accept=".json" style="display:none" onchange="importJsonToNewClient(event)">
+      </label>
+      <button type="button" class="btn-emerald" onclick="createNewClientProject('blank')">+ Blank Client CMA</button>
+      <button type="button" class="btn-primary" onclick="createNewClientProject('sample')">+ New Client (Pre-Filled Sample)</button>
+    </div>
+  </div>
+
+  <div id="clientCardsGrid" class="client-cards-grid"></div>
+</div>
+
+<!-- ============================================================================
+     VIEW 3: FULL 7-YEAR CMA DATA PRO FINANCIAL WORKSPACE (EXACT UPLOADED ENGINE)
+============================================================================ -->
+<div id="cmaWorkspaceView" class="hidden">
+  <header class="cma-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">CA / CMA</div>
+        <div>
+          <h1>CMA Data Pro — Indian Banking Credit Monitoring Arrangement</h1>
+          <p>7-Year Financial Model (1 Audited • 1 Estimated • 5 Projected) | Term Loan, OD/CC, Depreciation &amp; All CMA Forms</p>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-primary" onclick="openProjModal()">📈 Auto-Project 5 Yrs</button>
+        <button type="button" class="btn-emerald" onclick="exportExcelXml()">📊 Export Excel (.xls)</button>
+        <button type="button" class="btn-slate" onclick="saveJsonFile()">💾 Save Client (.json)</button>
+        <label class="btn-slate btn-label">
+          📂 Load Client (.json)
+          <input type="file" id="jsonLoader" accept=".json" style="display:none" onchange="loadJsonFile(event)">
+        </label>
+        <button type="button" class="btn-emerald" onclick="exportCurrentSheetPdf()">📄 Export PDF</button>
+        <button type="button" class="btn-outline" onclick="resetToSample()">↺ Reset Sample Data</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="meta-bar">
+    <div class="meta-grid">
+      <div class="meta-field">
+        <label>Client / Borrower Name</label>
+        <input type="text" id="metaEntity" oninput="updateMeta('entityName', this.value)">
+      </div>
+      <div class="meta-field">
+        <label>Constitution</label>
+        <select id="metaConstitution" onchange="updateMeta('constitution', this.value)">
+          <option value="Private Limited Company">Private Limited Company</option>
+          <option value="Partnership Firm / LLP">Partnership Firm / LLP</option>
+          <option value="Proprietorship">Proprietorship</option>
+          <option value="Public Limited Company">Public Limited Company</option>
+        </select>
+      </div>
+      <div class="meta-field">
+        <label>Financing Bank / Branch</label>
+        <input type="text" id="metaBank" oninput="updateMeta('bankName', this.value)">
+      </div>
+      <div class="meta-field">
+        <label>Base Audited FY (Year 1)</label>
+        <select id="metaStartFy" onchange="updateBaseFy(this.value)">
+          <option value="2023">FY 2023-24 (Audited)</option>
+          <option value="2024" selected>FY 2024-25 (Audited)</option>
+          <option value="2025">FY 2025-26 (Audited)</option>
+          <option value="2026">FY 2026-27 (Audited)</option>
+        </select>
+      </div>
+      <div class="meta-field">
+        <label>Reporting Unit</label>
+        <select id="metaUnit" onchange="updateMeta('unit', this.value)">
+          <option value="Lakhs">₹ in Lakhs</option>
+          <option value="Crores">₹ in Crores</option>
+          <option value="Actuals">₹ in Actuals</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip">
+    <div class="kpi-container">
+      <div class="kpi-items" id="kpiStripContainer"></div>
+      <div style="font-size:11.5px; color:#047857; font-weight:600;" id="saveStatusText">Synced to Cloud Account</div>
+    </div>
+  </section>
+
+  <nav class="tabs-bar">
+    <div class="tabs-inner" id="tabsContainer">
+      <button type="button" class="tab-btn active" data-tab="tl" onclick="switchTab('tl')">1. Term Loan &amp; Repayment</button>
+      <button type="button" class="tab-btn" data-tab="odcc" onclick="switchTab('odcc')">2. Overdraft / Cash Credit (OD/CC)</button>
+      <button type="button" class="tab-btn" data-tab="dep" onclick="switchTab('dep')">3. Fixed Assets &amp; Depreciation</button>
+      <button type="button" class="tab-btn" data-tab="form1" onclick="switchTab('form1')">4. Form I: P&amp;L (Operating Statement)</button>
+      <button type="button" class="tab-btn" data-tab="form2" onclick="switchTab('form2')">5. Form II: Balance Sheet</button>
+      <button type="button" class="tab-btn" data-tab="form34" onclick="switchTab('form34')">6. Form III &amp; IV: Working Capital &amp; MPBF</button>
+      <button type="button" class="tab-btn" data-tab="form5cf" onclick="switchTab('form5cf')">7. Form V: Fund Flow &amp; Cash Flow</button>
+      <button type="button" class="tab-btn" data-tab="dscr" onclick="switchTab('dscr')">8. DSCR &amp; Ratio Analysis</button>
+    </div>
+  </nav>
+
+  <main class="cma-main">
+    <!-- Dedicated Client Header rendered when exporting current sheet to PDF -->
+    <div class="pdf-print-header" id="pdfPrintHeader">
+      <div class="pdf-print-header-top">
+        <div>
+          <div class="pdf-client-title" id="pdfClientName"></div>
+          <div class="pdf-client-sub" id="pdfClientMeta"></div>
+        </div>
+        <div class="pdf-sheet-badge">
+          <div style="font-weight:700; font-size:12px;" id="pdfSheetTitle"></div>
+          <div id="pdfReportUnit"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-bar no-print">
+      <div class="legend-items">
+        <strong>Cell Guide:</strong>
+        <span class="legend-chip"><span class="swatch swatch-edit"></span> Editable Data Entry</span>
+        <span class="legend-chip"><span class="swatch swatch-link"></span> Auto-Linked Across Statements 🔗</span>
+        <span class="legend-chip"><span class="swatch swatch-calc"></span> Computed Formula / Total</span>
+      </div>
+      <div style="font-size:11.5px; color:#475569;">
+        All 7 columns follow: <strong>Yr 1 (Audited)</strong> → <strong>Yr 2 (Estimated)</strong> → <strong>Yrs 3–7 (Projected)</strong>
+      </div>
+    </div>
+
+    <div id="tabView"></div>
+  </main>
+</div>
+
+<!-- Auto-Project 5 Years Modal -->
+<div class="modal-backdrop" id="projModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong style="font-size:14px;">Auto-Project 5 Years (Years 3 to 7) from Year 2 (Estimated)</strong>
+      <button type="button" class="btn-slate btn-sm" onclick="closeProjModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px; color:#475569;">
+        Generates projected P&amp;L, Stock Roll-Forward, Balance Sheet working capital, Asset Block Capex, Depreciation, and OD/CC facilities for Years 3–7 using Year 2 (Estimated) as the base.
+      </p>
+      <div class="param-grid">
+        <div class="param-item">
+          <label>Sales Growth (% p.a.)</label>
+          <input type="number" id="pSales" value="15" step="0.5">
+        </div>
+        <div class="param-item">
+          <label>Direct Cost / Purchases Growth (%)</label>
+          <input type="number" id="pDirect" value="14" step="0.5">
+        </div>
+        <div class="param-item">
+          <label>SG&amp;A Overhead Growth (%)</label>
+          <input type="number" id="pSga" value="10" step="0.5">
+        </div>
+        <div class="param-item">
+          <label>Working Capital Items Growth (%)</label>
+          <input type="number" id="pWc" value="12" step="0.5">
+        </div>
+        <div class="param-item">
+          <label>Annual Fixed Asset Capex Addition</label>
+          <input type="number" id="pCapex" value="35" step="1">
+        </div>
+        <div class="param-item">
+          <label>Target Capex Asset Block</label>
+          <select id="pCapexBlock">
+            <option value="AUTO_PM">Plant &amp; Machinery (Primary)</option>
+            <option value="ALL_SPLIT">Split Across Depreciable Blocks</option>
+          </select>
+        </div>
+        <div class="param-item">
+          <label>OD / CC Limit Growth (% p.a.)</label>
+          <input type="number" id="pOdLim" value="10" step="0.5">
+        </div>
+        <div class="param-item">
+          <label>OD / CC Closing Balance Growth (% p.a.)</label>
+          <input type="number" id="pOdBal" value="10" step="0.5">
+        </div>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; cursor:pointer;">
+        <input type="checkbox" id="pAutoCash" checked>
+        Auto-adjust Cash &amp; Bank in Projected Years so Balance Sheet tallies to 0.00
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="closeProjModal()">Cancel</button>
+      <button type="button" class="btn-primary" onclick="runAutoProject()">Apply 5-Year Projections</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Client Modal (Custom UI - No browser confirm()) -->
+<div class="modal-backdrop" id="deleteClientModal">
+  <div class="modal-card" style="max-width:420px;">
+    <div class="modal-head">
+      <strong style="font-size:14px;">Delete Client CMA Project</strong>
+      <button type="button" class="btn-slate btn-sm" onclick="closeDeleteModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px; color:var(--navy);">
+        Are you sure you want to permanently delete <strong id="deleteClientNameLabel">this client</strong>? This action cannot be undone.
+      </p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="closeDeleteModal()">Cancel</button>
+      <button type="button" class="btn-danger-soft" onclick="confirmDeleteClient()">Delete Client File</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* ============================================================================
+   CLOUD STORAGE & USER AUTHENTICATION LAYER (FIREBASE + LOCAL CACHE FALLBACK)
+============================================================================ */
+const USERS_KEY = "cma_cloud_users_v1";
+const SESSION_KEY = "cma_cloud_session_v1";
+const CLIENT_DATA_PREFIX = "cma_cloud_client_data_v1_";
+
+let db = null;
+let auth = null;
+let fbUser = null;
+const appId = typeof __app_id !== "undefined" ? __app_id : "cma-data-pro-cloud";
+
+let currentUser = null;
+let clientList = [];
+let activeClientId = null;
+let unsubscribeClients = null;
+let pendingDeleteClientId = null;
+
+async function initFirebaseBackend() {
+  try {
+    if (typeof __firebase_config !== "undefined" && __firebase_config) {
+      const firebaseConfig = JSON.parse(__firebase_config);
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+        fbUser = cred.user;
+      } else {
+        const cred = await signInAnonymously(auth);
+        fbUser = cred.user;
+      }
+    }
+  } catch (err) {
+    console.warn("Cloud backend running in local-first mode:", err);
+  }
+}
+
+function getLocalUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalUsers(users) {
+  try {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  } catch {}
+}
+
+function normalizeEmail(e) {
+  return String(e || "").trim().toLowerCase();
+}
+
+function normalizeMobile(m) {
+  return String(m || "").replace(/\D/g, "").slice(-10);
+}
+
+window.switchAuthMode = function(mode) {
+  const errBox = document.getElementById("authErrorBox");
+  errBox.classList.remove("show");
+  if (mode === "register") {
+    document.getElementById("tabRegister").classList.add("active");
+    document.getElementById("tabLogin").classList.remove("active");
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("hidden");
+  } else {
+    document.getElementById("tabLogin").classList.add("active");
+    document.getElementById("tabRegister").classList.remove("active");
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+  }
+};
+
+function showAuthError(msg) {
+  const errBox = document.getElementById("authErrorBox");
+  errBox.textContent = msg;
+  errBox.classList.add("show");
+}
+
+window.handleRegister = async function(evt) {
+  evt.preventDefault();
+  const name = document.getElementById("regName").value.trim();
+  const mobile = normalizeMobile(document.getElementById("regMobile").value);
+  const email = normalizeEmail(document.getElementById("regEmail").value);
+  const password = document.getElementById("regPassword").value;
+  const firm = document.getElementById("regFirm").value.trim();
+
+  if (name.length < 2) return showAuthError("Please enter your full name.");
+  if (!/^[6-9]\d{9}$/.test(mobile)) return showAuthError("Please enter a valid 10-digit Indian mobile number.");
+  if (!email.includes("@")) return showAuthError("Please enter a valid Email ID.");
+  if (password.length < 6) return showAuthError("Password must be at least 6 characters long.");
+
+  const btn = document.getElementById("btnRegisterSubmit");
+  btn.disabled = true;
+  btn.textContent = "Creating Your Cloud Account...";
+
+  try {
+    const users = getLocalUsers();
+    if (users.some(u => u.email === email || u.mobile === mobile)) {
+      btn.disabled = false;
+      btn.textContent = "Create Account & Launch CMA Software →";
+      return showAuthError("An account with this Email ID or Mobile Number already exists. Please Sign In.");
+    }
+
+    const userId = "usr_" + btoa(email).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16) + "_" + mobile.slice(-4);
+    const userProfile = {
+      userId,
+      name,
+      mobile,
+      email,
+      password,
+      firm,
+      createdAt: new Date().toISOString()
+    };
+
+    users.push(userProfile);
+    saveLocalUsers(users);
+
+    // Also persist account directory in Firestore if available
+    if (db && fbUser) {
+      await setDoc(doc(db, "artifacts", appId, "public", "data", "cma_accounts", userId), {
+        userId,
+        name,
+        mobile,
+        email,
+        passwordHash: btoa(password),
+        firm,
+        createdAt: userProfile.createdAt
+      });
+    }
+
+    await establishUserSession(userProfile, true);
+  } catch (err) {
+    showAuthError("Registration encountered an issue. Please try again.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Create Account & Launch CMA Software →";
+  }
+};
+
+window.handleLogin = async function(evt) {
+  evt.preventDefault();
+  const rawId = document.getElementById("loginIdentifier").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const emailTry = normalizeEmail(rawId);
+  const mobileTry = normalizeMobile(rawId);
+
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true;
+  btn.textContent = "Signing In...";
+
+  try {
+    const users = getLocalUsers();
+    let matched = users.find(u =>
+      (u.email === emailTry || (mobileTry.length === 10 && u.mobile === mobileTry)) && u.password === password
+    );
+
+    if (!matched && db && fbUser) {
+      // Check Firestore public accounts registry if signing in from a fresh browser
+      const { getDocs } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+      const snap = await getDocs(collection(db, "artifacts", appId, "public", "data", "cma_accounts"));
+      snap.forEach(d => {
+        const data = d.data();
+        if ((data.email === emailTry || (mobileTry.length === 10 && data.mobile === mobileTry)) &&
+            data.passwordHash === btoa(password)) {
+          matched = {
+            userId: data.userId,
+            name: data.name,
+            mobile: data.mobile,
+            email: data.email,
+            password: password,
+            firm: data.firm || ""
+          };
+        }
+      });
+      if (matched) {
+        users.push(matched);
+        saveLocalUsers(users);
+      }
+    }
+
+    if (!matched) {
+      btn.disabled = false;
+      btn.textContent = "Sign In to My CMA Workspace →";
+      return showAuthError("Invalid Email/Mobile Number or Password. Please verify or create a new account.");
+    }
+
+    await establishUserSession(matched, false);
+  } catch (err) {
+    showAuthError("Sign in failed. Please check your credentials.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign In to My CMA Workspace →";
+  }
+};
+
+window.loginDemoAccount = async function() {
+  const demoUser = {
+    userId: "usr_demo_ca_india",
+    name: "CA Vikram Mehta",
+    mobile: "9820198201",
+    email: "vikram.ca@cleartaxcma.in",
+    password: "demo123",
+    firm: "Mehta & Co. Chartered Accountants"
+  };
+  await establishUserSession(demoUser, false);
+  showToast("Signed in with Demo CA Account");
+};
+
+window.handleLogout = function() {
+  if (unsubscribeClients) {
+    unsubscribeClients();
+    unsubscribeClients = null;
+  }
+  currentUser = null;
+  activeClientId = null;
+  clientList = [];
+  localStorage.removeItem(SESSION_KEY);
+
+  document.getElementById("portalTopBar").classList.add("hidden");
+  document.getElementById("clientDashboardView").classList.add("hidden");
+  document.getElementById("cmaWorkspaceView").classList.add("hidden");
+  document.getElementById("landingAuthView").classList.remove("hidden");
+  showToast("Logged out securely");
+};
+
+async function establishUserSession(userProfile, isNewRegistration) {
+  currentUser = userProfile;
+  localStorage.setItem(SESSION_KEY, JSON.stringify(userProfile));
+
+  // Update Top Portal Bar
+  const initials = userProfile.name.split(" ").map(p => p[0]).join("").toUpperCase().slice(0, 2) || "CA";
+  document.getElementById("userAvatarInitials").textContent = initials;
+  document.getElementById("userDisplayName").textContent = userProfile.name;
+  document.getElementById("userDisplayContact").textContent = `+91 ${userProfile.mobile} • ${userProfile.email}`;
+
+  document.getElementById("landingAuthView").classList.add("hidden");
+  document.getElementById("portalTopBar").classList.remove("hidden");
+
+  await loadUserClients(isNewRegistration);
+}
+
+function getLocalClientIndex(userId) {
+  try {
+    return JSON.parse(localStorage.getItem(CLIENT_DATA_PREFIX + "idx_" + userId) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalClientIndex(userId, list) {
+  try {
+    localStorage.setItem(CLIENT_DATA_PREFIX + "idx_" + userId, JSON.stringify(list));
+  } catch {}
+}
+
+function getLocalClientPayload(userId, clientId) {
+  try {
+    const raw = localStorage.getItem(CLIENT_DATA_PREFIX + userId + "_" + clientId);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveLocalClientPayload(userId, clientId, payload) {
+  try {
+    localStorage.setItem(CLIENT_DATA_PREFIX + userId + "_" + clientId, JSON.stringify(payload));
+  } catch {}
+}
+
+async function persistClientRecord(clientId, cmaState) {
+  if (!currentUser) return;
+  const userId = currentUser.userId;
+  const summaryMeta = {
+    clientId,
+    entityName: cmaState.meta.entityName || "Untitled Client",
+    constitution: cmaState.meta.constitution || "Private Limited Company",
+    bankName: cmaState.meta.bankName || "Bank",
+    baseStartFy: cmaState.meta.baseStartFy || 2024,
+    unit: cmaState.meta.unit || "Lakhs",
+    updatedAt: new Date().toISOString()
+  };
+
+  // Save locally
+  saveLocalClientPayload(userId, clientId, cmaState);
+  const idx = getLocalClientIndex(userId);
+  const pos = idx.findIndex(x => x.clientId === clientId);
+  if (pos >= 0) idx[pos] = summaryMeta;
+  else idx.unshift(summaryMeta);
+  saveLocalClientIndex(userId, idx);
+
+  if (!db || !fbUser) {
+    clientList = idx;
+    updateClientCountBadge();
+  }
+
+  // Save to Firestore
+  if (db && fbUser) {
+    try {
+      await setDoc(
+        doc(db, "artifacts", appId, "public", "data", `cma_clients_${userId}`, clientId),
+        {
+          ...summaryMeta,
+          stateJson: JSON.stringify(cmaState)
+        }
+      );
+    } catch (err) {
+      console.warn("Cloud sync delayed, saved locally:", err);
+    }
+  }
+}
+
+function updateClientCountBadge() {
+  const el = document.getElementById("clientCountBadge");
+  if (el) el.textContent = String(clientList.length);
+}
+
+async function loadUserClients(isNewRegistration) {
+  if (!currentUser) return;
+  const userId = currentUser.userId;
+
+  if (db && fbUser) {
+    if (unsubscribeClients) unsubscribeClients();
+    const colRef = collection(db, "artifacts", appId, "public", "data", `cma_clients_${userId}`);
+    let initialLoaded = false;
+
+    unsubscribeClients = onSnapshot(
+      colRef,
+      async (snapshot) => {
+        const items = [];
+        snapshot.forEach(docSnap => {
+          const d = docSnap.data();
+          items.push({
+            clientId: d.clientId || docSnap.id,
+            entityName: d.entityName || "Untitled Client",
+            constitution: d.constitution || "Private Limited Company",
+            bankName: d.bankName || "Bank",
+            baseStartFy: d.baseStartFy || 2024,
+            unit: d.unit || "Lakhs",
+            updatedAt: d.updatedAt || new Date().toISOString(),
+            stateJson: d.stateJson || null
+          });
+        });
+
+        items.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+        clientList = items;
+        updateClientCountBadge();
+
+        if (!initialLoaded) {
+          initialLoaded = true;
+          if (clientList.length === 0) {
+            const firstId = "cli_" + Date.now();
+            const sample = buildTalliedSampleState();
+            await persistClientRecord(firstId, sample);
+            openClientWorkspace(firstId, sample);
+          } else if (isNewRegistration || !activeClientId) {
+            openClientWorkspace(clientList[0].clientId, JSON.parse(clientList[0].stateJson));
+          } else {
+            renderClientDashboardCards();
+          }
+        } else if (!document.getElementById("clientDashboardView").classList.contains("hidden")) {
+          renderClientDashboardCards();
+        }
+      },
+      (err) => {
+        console.warn("Firestore listener fallback to local:", err);
+        loadLocalFallbackClients();
+      }
+    );
+  } else {
+    await loadLocalFallbackClients();
+  }
+}
+
+async function loadLocalFallbackClients() {
+  const userId = currentUser.userId;
+  let idx = getLocalClientIndex(userId);
+  if (idx.length === 0) {
+    const firstId = "cli_" + Date.now();
+    const sample = buildTalliedSampleState();
+    await persistClientRecord(firstId, sample);
+    idx = getLocalClientIndex(userId);
+  }
+  clientList = idx;
+  updateClientCountBadge();
+  const firstPayload = getLocalClientPayload(userId, clientList[0].clientId) || buildTalliedSampleState();
+  openClientWorkspace(clientList[0].clientId, firstPayload);
+}
+
+window.openClientDashboard = function() {
+  document.getElementById("cmaWorkspaceView").classList.add("hidden");
+  document.getElementById("clientDashboardView").classList.remove("hidden");
+  renderClientDashboardCards();
+};
+
+function renderClientDashboardCards() {
+  const grid = document.getElementById("clientCardsGrid");
+  if (!grid) return;
+
+  if (clientList.length === 0) {
+    grid.innerHTML = `<div class="card" style="padding:24px; text-align:center; grid-column:1/-1;">No client CMA projects yet. Click "+ New Client" above to begin.</div>`;
+    return;
+  }
+
+  grid.innerHTML = clientList.map(cli => {
+    const dt = cli.updatedAt ? new Date(cli.updatedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "Today";
+    const fyEnd = String((Number(cli.baseStartFy || 2024) + 7) % 100).padStart(2, "0");
+    const fySpan = `FY ${cli.baseStartFy}-${String((Number(cli.baseStartFy) + 1) % 100).padStart(2, "0")} to FY ${Number(cli.baseStartFy) + 6}-${fyEnd}`;
+
+    return `
+      <div class="client-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+            <span class="client-card-badge">${escapeHtml(cli.constitution)}</span>
+            <span style="font-size:11px; color:#64748b;">Updated ${dt}</span>
+          </div>
+          <h3 style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">${escapeHtml(cli.entityName)}</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">🏦 ${escapeHtml(cli.bankName)}</p>
+          <p style="font-size:11.5px; color:#475569;">📅 7-Yr Horizon: <strong>${fySpan}</strong> (₹ in ${cli.unit})</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:10px; border-top:1px solid var(--border-light);">
+          <button type="button" class="btn-primary btn-sm" style="flex:1;" onclick="selectAndOpenClient('${cli.clientId}')">Open CMA Model →</button>
+          <button type="button" class="btn-outline btn-sm" onclick="duplicateClientProject('${cli.clientId}')">Duplicate</button>
+          ${clientList.length > 1 ? `<button type="button" class="btn-danger-soft btn-sm" onclick="promptDeleteClient('${cli.clientId}', '${escapeHtml(cli.entityName)}')">Delete</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+window.selectAndOpenClient = async function(clientId) {
+  if (!currentUser) return;
+  const userId = currentUser.userId;
+  let payload = getLocalClientPayload(userId, clientId);
+
+  if (!payload && db && fbUser) {
+    try {
+      const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", `cma_clients_${userId}`, clientId));
+      if (snap.exists() && snap.data().stateJson) {
+        payload = JSON.parse(snap.data().stateJson);
+      }
+    } catch {}
+  }
+
+  if (!payload) {
+    const found = clientList.find(c => c.clientId === clientId);
+    if (found && found.stateJson) payload = JSON.parse(found.stateJson);
+  }
+
+  openClientWorkspace(clientId, payload || buildTalliedSampleState());
+};
+
+function openClientWorkspace(clientId, loadedState) {
+  activeClientId = clientId;
+  state = normalizeLoadedState(loadedState);
+  saveLocalClientPayload(currentUser.userId, clientId, state);
+
+  document.getElementById("clientDashboardView").classList.add("hidden");
+  document.getElementById("cmaWorkspaceView").classList.remove("hidden");
+
+  syncMetaControls();
+  renderCurrentTab();
+}
+
+window.createNewClientProject = async function(mode) {
+  if (!currentUser) return;
+  const newId = "cli_" + Date.now();
+  const newState = mode === "blank" ? createBlankState() : buildTalliedSampleState();
+  if (mode === "sample") {
+    newState.meta.entityName = "New Client Enterprise Pvt. Ltd.";
+  }
+  await persistClientRecord(newId, newState);
+  openClientWorkspace(newId, newState);
+  showToast(mode === "blank" ? "Created blank client CMA file" : "Created new pre-filled client CMA file");
+};
+
+window.duplicateClientProject = async function(sourceClientId) {
+  if (!currentUser) return;
+  const userId = currentUser.userId;
+  let src = getLocalClientPayload(userId, sourceClientId);
+  if (!src) {
+    const item = clientList.find(c => c.clientId === sourceClientId);
+    if (item && item.stateJson) src = JSON.parse(item.stateJson);
+  }
+  if (!src) return;
+
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.meta.entityName = (copy.meta.entityName || "Client") + " (Copy)";
+  const newId = "cli_" + Date.now();
+  await persistClientRecord(newId, copy);
+  renderClientDashboardCards();
+  showToast("Duplicated client CMA project");
+};
+
+window.promptDeleteClient = function(clientId, name) {
+  pendingDeleteClientId = clientId;
+  document.getElementById("deleteClientNameLabel").textContent = name;
+  document.getElementById("deleteClientModal").classList.add("open");
+};
+
+window.closeDeleteModal = function() {
+  pendingDeleteClientId = null;
+  document.getElementById("deleteClientModal").classList.remove("open");
+};
+
+window.confirmDeleteClient = async function() {
+  if (!pendingDeleteClientId || !currentUser) return;
+  const delId = pendingDeleteClientId;
+  const userId = currentUser.userId;
+  closeDeleteModal();
+
+  localStorage.removeItem(CLIENT_DATA_PREFIX + userId + "_" + delId);
+  const idx = getLocalClientIndex(userId).filter(x => x.clientId !== delId);
+  saveLocalClientIndex(userId, idx);
+  clientList = idx;
+  updateClientCountBadge();
+
+  if (db && fbUser) {
+    try {
+      await deleteDoc(doc(db, "artifacts", appId, "public", "data", `cma_clients_${userId}`, delId));
+    } catch {}
+  }
+
+  renderClientDashboardCards();
+  showToast("Deleted client CMA file");
+};
+
+window.importJsonToNewClient = function(evt) {
+  const file = evt.target.files[0];
+  if (!file || !currentUser) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.meta && parsed.pnl && parsed.bs) {
+        const newId = "cli_" + Date.now();
+        await persistClientRecord(newId, parsed);
+        openClientWorkspace(newId, parsed);
+        showToast("Imported JSON into your cloud client workspace");
+      } else {
+        showToast("Invalid CMA JSON file format");
+      }
+    } catch {
+      showToast("Could not parse JSON file");
+    }
+  };
+  reader.readAsText(file);
+};
+
+/* ============================================================================
+   EXACT UPLOADED 7-YEAR CMA DATA PRO ENGINE (100% PRESERVED)
+============================================================================ */
+const MONTHS_FY = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+let currentTab = "tl";
+let scheduleFilterYr = "ALL";
+
+function buildYearLabels(startYear) {
+  const y0 = parseInt(startYear, 10) || 2024;
+  const bases = ["Audited", "Estimated", "Projected", "Projected", "Projected", "Projected", "Projected"];
+  return bases.map((basis, i) => {
+    const fyStart = y0 + i;
+    const fyEndShort = String((fyStart + 1) % 100).padStart(2, "0");
+    return {
+      label: `FY ${fyStart}-${fyEndShort}`,
+      basis: basis
+    };
+  });
+}
+
+function createSampleState() {
+  return {
+    meta: {
+      entityName: "Shree Vardhman Precision Components Pvt. Ltd.",
+      constitution: "Private Limited Company",
+      bankName: "State Bank of India — SME Branch",
+      baseStartFy: 2024,
+      unit: "Lakhs",
+      taxRate: 25.17,
+      autoTaxProj: true,
+      autoTaxMode: "PROJ_2_7",
+      autoOpenStock: true,
+      halfYearRule: false
+    },
+    years: buildYearLabels(2024),
+    termLoans: [
+      {
+        id: "tl_1",
+        name: "Proposed Term Loan — Plant & Machinery",
+        principal: 240.00,
+        rate: 10.50,
+        tenureMonths: 60,
+        moratoriumMonths: 6,
+        startYearIdx: 2,
+        startMonthIdx: 0,
+        method: "FIXED_PRINCIPAL"
+      },
+      {
+        id: "tl_2",
+        name: "Existing Term Loan — Factory Shed",
+        principal: 60.00,
+        rate: 11.00,
+        tenureMonths: 36,
+        moratoriumMonths: 0,
+        startYearIdx: 0,
+        startMonthIdx: 0,
+        method: "FIXED_PRINCIPAL"
+      }
+    ],
+    tlInterestOverride: [false, false, false, false, false, false, false],
+    tlManualInterest: [0, 0, 0, 0, 0, 0, 0],
+    odccFacilities: [
+      {
+        id: "od_1",
+        name: "Primary Cash Credit (CC) Limit",
+        rate: 9.75,
+        limits:    [125.00, 145.00, 165.00, 175.00, 175.00, 165.00, 150.00],
+        directBal: [115.00, 135.00, 150.00, 150.00, 150.00, 140.00, 125.00]
+      },
+      {
+        id: "od_2",
+        name: "Overdraft / WCDL Facility",
+        rate: 9.25,
+        limits:    [0.00,   0.00,   25.00,  30.00,  30.00,  25.00,  20.00],
+        directBal: [0.00,   0.00,   20.00,  24.00,  24.00,  20.00,  15.00]
+      }
+    ],
+    odccInterestOverride: [false, false, false, false, false, false, false],
+    odccManualInterest: [0, 0, 0, 0, 0, 0, 0],
+    assetBlocks: [
+      {
+        id: "blk_1",
+        name: "Land & Factory Building",
+        method: "WDV",
+        rate: 10.0,
+        openGrossYr1: 110.00,
+        openAccDepYr1: 22.00,
+        additions: [10.00, 15.00, 60.00, 0.00, 0.00, 0.00, 0.00],
+        deletions: [0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+        id: "blk_2",
+        name: "Plant & Machinery",
+        method: "WDV",
+        rate: 15.0,
+        openGrossYr1: 120.00,
+        openAccDepYr1: 36.00,
+        additions: [15.00, 15.00, 220.00, 30.00, 30.00, 30.00, 30.00],
+        deletions: [0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+        id: "blk_3",
+        name: "Computers, Furniture & Vehicles",
+        method: "SLM",
+        rate: 12.5,
+        openGrossYr1: 30.00,
+        openAccDepYr1: 10.00,
+        additions: [5.00, 5.00, 10.00, 5.00, 5.00, 5.00, 5.00],
+        deletions: [0, 0, 0, 0, 0, 0, 0]
+      }
+    ],
+    depOverride: [false, false, false, false, false, false, false],
+    manualDep: [0, 0, 0, 0, 0, 0, 0],
+    pnl: {
+      domesticSales:  [680.00, 810.00, 1020.00, 1225.00, 1450.00, 1680.00, 1920.00],
+      exportSales:    [45.00,  60.00,  85.00,   110.00,  140.00,  175.00,  210.00],
+      exciseReturns:  [15.00,  18.00,  22.00,   25.00,   30.00,   35.00,   40.00],
+      otherOpInc:     [6.50,   8.00,   10.00,   12.00,   14.00,   16.00,   18.00],
+
+      openingStock:   [90.00,  98.00,  118.00,  145.00,  172.00,  202.00,  232.00],
+      purchasesRm:    [418.00, 505.00, 632.00,  747.00,  875.00,  1005.00, 1142.00],
+      directWagesMfg: [122.00, 144.00, 176.00,  206.00,  239.00,  272.00,  308.00],
+      closingStock:   [98.00,  118.00, 145.00,  172.00,  202.00,  232.00,  264.00],
+
+      sgaExpenses:    [68.00,  80.00,  96.00,   112.00,  130.00,  148.00,  168.00],
+      otherBankChg:   [3.10,   3.10,   2.80,    3.00,    3.20,    3.40,    3.50],
+      nonOpIncome:    [2.20,   2.50,   3.00,    3.50,    4.00,    4.50,    5.00],
+      taxProvision:   [21.50,  29.50,  35.60,   48.00,   63.50,   80.00,   97.50],
+      dividends:      [0.00,   0.00,   10.00,   15.00,   20.00,   25.00,   30.00]
+    },
+    bs: {
+      openNetWorthYr1: 121.50,
+      shareCapital:      [100.00, 100.00, 140.00, 140.00, 140.00, 140.00, 140.00],
+      capitalIntroduced: [0.00,   0.00,   40.00,  0.00,   0.00,   0.00,   0.00],
+      unsecuredLoans:    [45.00,  45.00,  60.00,  50.00,  40.00,  25.00,  10.00],
+      deferredTax:       [8.50,   10.20,  12.50,  14.00,  15.50,  16.50,  17.00],
+
+      sundryCreditors:   [64.00,  76.00,  92.00,  108.00, 125.00, 142.00, 160.00],
+      advCustomers:      [4.00,   5.00,   6.00,   7.00,   8.00,   9.00,   10.00],
+      statutoryOther:    [11.00,  13.50,  16.00,  18.50,  21.00,  23.50,  26.00],
+
+      cwip:              [15.00,  40.00,  0.00,   0.00,   0.00,   0.00,   0.00],
+      nonCurrInv:        [12.00,  14.00,  16.00,  18.00,  20.00,  22.00,  24.00],
+
+      debtors:           [104.00, 126.00, 158.00, 190.00, 224.00, 258.00, 294.00],
+      cashBank:          [54.00,  38.95,  40.66,  63.67,  109.79, 173.48, 248.48],
+      advSuppliers:      [12.00,  15.00,  18.00,  21.00,  24.00,  27.00,  30.00],
+      otherCurrAssets:   [6.00,   8.00,   10.00,  12.00,  14.00,  16.00,  18.00]
+    }
+  };
+}
+
+function buildTalliedSampleState() {
+  const s = createSampleState();
+  const c = computeModelForState(s);
+  for (let y = 0; y < 7; y++) {
+    s.bs.cashBank[y] = +(s.bs.cashBank[y] + c.f2.diff[y]).toFixed(2);
+  }
+  return s;
+}
+
+function createBlankState() {
+  const z = () => [0, 0, 0, 0, 0, 0, 0];
+  return {
+    meta: {
+      entityName: "New Borrower Enterprise",
+      constitution: "Private Limited Company",
+      bankName: "Bank / Financial Institution",
+      baseStartFy: 2024,
+      unit: "Lakhs",
+      taxRate: 25.17,
+      autoTaxProj: true,
+      autoTaxMode: "PROJ_2_7",
+      autoOpenStock: true,
+      halfYearRule: false
+    },
+    years: buildYearLabels(2024),
+    termLoans: [
+      {
+        id: "tl_1",
+        name: "Proposed Term Loan",
+        principal: 0,
+        rate: 10.50,
+        tenureMonths: 60,
+        moratoriumMonths: 6,
+        startYearIdx: 2,
+        startMonthIdx: 0,
+        method: "FIXED_PRINCIPAL"
+      }
+    ],
+    tlInterestOverride: [false, false, false, false, false, false, false],
+    tlManualInterest: z(),
+    odccFacilities: [
+      {
+        id: "od_1",
+        name: "Cash Credit (CC) Limit",
+        rate: 9.75,
+        limits: z(),
+        directBal: z()
+      }
+    ],
+    odccInterestOverride: [false, false, false, false, false, false, false],
+    odccManualInterest: z(),
+    assetBlocks: [
+      {
+        id: "blk_1",
+        name: "Plant & Machinery",
+        method: "WDV",
+        rate: 15.0,
+        openGrossYr1: 0,
+        openAccDepYr1: 0,
+        additions: z(),
+        deletions: z()
+      }
+    ],
+    depOverride: [false, false, false, false, false, false, false],
+    manualDep: z(),
+    pnl: {
+      domesticSales: z(),
+      exportSales: z(),
+      exciseReturns: z(),
+      otherOpInc: z(),
+      openingStock: z(),
+      purchasesRm: z(),
+      directWagesMfg: z(),
+      closingStock: z(),
+      sgaExpenses: z(),
+      otherBankChg: z(),
+      nonOpIncome: z(),
+      taxProvision: z(),
+      dividends: z()
+    },
+    bs: {
+      openNetWorthYr1: 0,
+      shareCapital: z(),
+      capitalIntroduced: z(),
+      unsecuredLoans: z(),
+      deferredTax: z(),
+      sundryCreditors: z(),
+      advCustomers: z(),
+      statutoryOther: z(),
+      cwip: z(),
+      nonCurrInv: z(),
+      debtors: z(),
+      cashBank: z(),
+      advSuppliers: z(),
+      otherCurrAssets: z()
+    }
+  };
+}
+
+function normalizeLoadedState(parsed) {
+  if (!parsed || !parsed.meta || !parsed.pnl || !parsed.bs) return buildTalliedSampleState();
+  if (!Array.isArray(parsed.bs.capitalIntroduced) || parsed.bs.capitalIntroduced.length !== 7) {
+    parsed.bs.capitalIntroduced = [0, 0, 0, 0, 0, 0, 0];
+  }
+  if (parsed.bs.openNetWorthYr1 === undefined) {
+    parsed.bs.openNetWorthYr1 = 0;
+  }
+  return parsed;
+}
+
+let state = buildTalliedSampleState();
+
+let saveDebounceTimer = null;
+function saveState() {
+  if (!currentUser || !activeClientId) return;
+  saveLocalClientPayload(currentUser.userId, activeClientId, state);
+  const el = document.getElementById("saveStatusText");
+  if (el) el.textContent = "Saving to Cloud...";
+
+  clearTimeout(saveDebounceTimer);
+  saveDebounceTimer = setTimeout(async () => {
+    await persistClientRecord(activeClientId, state);
+    if (el) el.textContent = "Cloud Saved ✓ " + new Date().toLocaleTimeString();
+  }, 450);
+}
+
+window.showToast = function(msg) {
+  const t = document.getElementById("toastEl");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+};
+
+function fmt(val, dec = 2) {
+  if (val === null || val === undefined || isNaN(val)) return "—";
+  const n = Number(val);
+  if (Math.abs(n) < 0.0005) return (0).toFixed(dec);
+  return n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+
+/* ============================================================================
+   CORE FINANCIAL CALCULATION ENGINE
+============================================================================ */
+function computeModelForState(st) {
+  const simMonths = 9 * 12;
+  const monthlyRows = [];
+
+  const yrOpen = new Array(9).fill(0);
+  const yrDisb = new Array(9).fill(0);
+  const yrPrin = new Array(9).fill(0);
+  const yrInt  = new Array(9).fill(0);
+
+  st.termLoans.forEach((loan) => {
+    const P = Math.max(0, Number(loan.principal) || 0);
+    const rate = Math.max(0, Number(loan.rate) || 0);
+    const r = (rate / 100) / 12;
+    const tenure = Math.max(1, Math.round(Number(loan.tenureMonths) || 60));
+    const morat = Math.max(0, Math.round(Number(loan.moratoriumMonths) || 0));
+    const startGm = (Number(loan.startYearIdx) || 0) * 12 + (Number(loan.startMonthIdx) || 0);
+    const method = loan.method || "FIXED_PRINCIPAL";
+
+    let emi = 0;
+    const fixedPrin = tenure > 0 ? P / tenure : 0;
+    if (method === "EMI" && P > 0) {
+      emi = r > 0 ? (P * r * Math.pow(1 + r, tenure)) / (Math.pow(1 + r, tenure) - 1) : P / tenure;
+    }
+
+    let bal = P;
+    const seenYr = new Array(9).fill(false);
+
+    for (let gm = 0; gm < simMonths; gm++) {
+      const y = Math.floor(gm / 12);
+      const m = gm % 12;
+
+      if (!seenYr[y]) {
+        yrOpen[y] += (gm === startGm) ? P : (gm > startGm ? bal : 0);
+        seenYr[y] = true;
+      }
+      if (gm === startGm) {
+        yrDisb[y] += P;
+      }
+
+      if (gm < startGm || bal <= 0.0001) {
+        continue;
+      }
+
+      const loanMonth = gm - startGm + 1;
+      const openM = bal;
+      const intM = openM * r;
+      let prinM = 0;
+      let phase = "Repayment";
+
+      if (loanMonth <= morat) {
+        prinM = 0;
+        phase = "Moratorium";
+      } else if (method === "EMI") {
+        prinM = Math.min(openM, Math.max(0, emi - intM));
+      } else {
+        prinM = Math.min(openM, fixedPrin);
+      }
+
+      const closeM = Math.max(0, openM - prinM);
+      bal = closeM;
+
+      yrPrin[y] += prinM;
+      yrInt[y] += intM;
+
+      if (y < 7) {
+        monthlyRows.push({
+          loanName: loan.name,
+          loanMonth,
+          yrIdx: y,
+          fyLabel: st.years[y].label,
+          monthName: MONTHS_FY[m],
+          phase,
+          opening: openM,
+          principal: prinM,
+          interest: intM,
+          installment: prinM + intM,
+          closing: closeM
+        });
+      }
+    }
+  });
+
+  const tlAnnual = [];
+  let runningClosing = 0;
+  for (let y = 0; y < 9; y++) {
+    const openY = y === 0 ? yrOpen[0] : runningClosing;
+    const closeY = Math.max(0, openY + yrDisb[y] - yrPrin[y]);
+    runningClosing = closeY;
+    tlAnnual.push({
+      yrIdx: y,
+      opening: openY,
+      disbursement: yrDisb[y],
+      principalRepaid: yrPrin[y],
+      scheduleInterest: yrInt[y],
+      closing: closeY
+    });
+  }
+
+  const tlSummary7 = [];
+  for (let y = 0; y < 7; y++) {
+    const closeY = tlAnnual[y].closing;
+    const nextYrPrin = tlAnnual[y + 1] ? tlAnnual[y + 1].principalRepaid : 0;
+    const cmltd = Math.min(closeY, nextYrPrin);
+    const nonCurr = Math.max(0, closeY - cmltd);
+    const schedIntRounded = Math.round(tlAnnual[y].scheduleInterest);
+    const linkedInt = st.tlInterestOverride[y]
+      ? Math.round(Number(st.tlManualInterest[y]) || 0)
+      : schedIntRounded;
+
+    tlSummary7.push({
+      yrIdx: y,
+      fyLabel: st.years[y].label,
+      basis: st.years[y].basis,
+      opening: tlAnnual[y].opening,
+      disbursement: tlAnnual[y].disbursement,
+      principalRepaid: tlAnnual[y].principalRepaid,
+      scheduleInterest: schedIntRounded,
+      linkedInterest: linkedInt,
+      closing: closeY,
+      cmltd: cmltd,
+      nonCurrent: nonCurr
+    });
+  }
+
+  // 2. OD / Cash Credit Facilities Calculation
+  const odTotalLimit = new Array(7).fill(0);
+  const odTotalClosing = new Array(7).fill(0);
+  const odScheduleInterest = new Array(7).fill(0);
+  const odFacDetails = st.odccFacilities.map(fac => {
+    const rowLim = [];
+    const rowBal = [];
+    const rowInt = [];
+    const rate = Math.max(0, Number(fac.rate) || 0);
+    for (let y = 0; y < 7; y++) {
+      const lim = Math.max(0, Number(fac.limits[y]) || 0);
+      const bal = Math.max(0, Number(fac.directBal[y]) || 0);
+      const intr = Math.round(bal * (rate / 100));
+      rowLim.push(lim);
+      rowBal.push(bal);
+      rowInt.push(intr);
+
+      odTotalLimit[y] += lim;
+      odTotalClosing[y] += bal;
+      odScheduleInterest[y] += intr;
+    }
+    return { ...fac, rowLim, rowBal, rowInt };
+  });
+
+  const odLinkedInterest = [];
+  for (let y = 0; y < 7; y++) {
+    odLinkedInterest.push(
+      st.odccInterestOverride[y]
+        ? Math.round(Number(st.odccManualInterest[y]) || 0)
+        : Math.round(odScheduleInterest[y])
+    );
+  }
+
+  // 3. Fixed Assets & Depreciation Schedule
+  const depBlockDetails = (st.assetBlocks || []).map(blk => {
+    const openGross = [];
+    const additions = [];
+    const deletions = [];
+    const closeGross = [];
+    const openAccDep = [];
+    const depCharge = [];
+    const closeAccDep = [];
+    const netBlock = [];
+
+    const rate = Math.max(0, Number(blk.rate) || 0) / 100;
+    const method = blk.method || "WDV";
+
+    for (let y = 0; y < 7; y++) {
+      const og = y === 0 ? Math.max(0, Number(blk.openGrossYr1) || 0) : closeGross[y - 1];
+      const add = Math.max(0, Number(blk.additions[y]) || 0);
+      const del = Math.max(0, Number(blk.deletions[y]) || 0);
+      const cg = Math.max(0, og + add - del);
+
+      const oad = y === 0 ? Math.max(0, Number(blk.openAccDepYr1) || 0) : closeAccDep[y - 1];
+      const openNet = Math.max(0, og - oad);
+
+      let dep = 0;
+      if (method === "SLM") {
+        const effGross = st.meta.halfYearRule ? Math.max(0, og - del + 0.5 * add) : cg;
+        dep = effGross * rate;
+      } else {
+        const effWdv = st.meta.halfYearRule ? Math.max(0, openNet - del + 0.5 * add) : Math.max(0, openNet + add - del);
+        dep = effWdv * rate;
+      }
+      dep = Math.min(Math.max(0, cg - oad), Math.round(dep));
+
+      const cad = oad + dep;
+      const nb = Math.max(0, cg - cad);
+
+      openGross.push(og);
+      additions.push(add);
+      deletions.push(del);
+      closeGross.push(cg);
+      openAccDep.push(oad);
+      depCharge.push(dep);
+      closeAccDep.push(cad);
+      netBlock.push(nb);
+    }
+
+    return {
+      ...blk,
+      openGross,
+      additions,
+      deletions,
+      closeGross,
+      openAccDep,
+      depCharge,
+      closeAccDep,
+      netBlock
+    };
+  });
+
+  const totOpenGross = new Array(7).fill(0);
+  const totAdditions = new Array(7).fill(0);
+  const totDeletions = new Array(7).fill(0);
+  const totCloseGross = new Array(7).fill(0);
+  const totOpenAccDep = new Array(7).fill(0);
+  const totSchedDep = new Array(7).fill(0);
+  const totLinkedDep = new Array(7).fill(0);
+  const totCloseAccDep = new Array(7).fill(0);
+  const totNetBlock = new Array(7).fill(0);
+
+  for (let y = 0; y < 7; y++) {
+    depBlockDetails.forEach(b => {
+      totOpenGross[y] += b.openGross[y];
+      totAdditions[y] += b.additions[y];
+      totDeletions[y] += b.deletions[y];
+      totCloseGross[y] += b.closeGross[y];
+      totOpenAccDep[y] += b.openAccDep[y];
+      totSchedDep[y] += b.depCharge[y];
+    });
+    const ov = Array.isArray(st.depOverride) && st.depOverride[y];
+    totLinkedDep[y] = ov ? Math.round(Number(st.manualDep[y]) || 0) : Math.round(totSchedDep[y]);
+    totCloseAccDep[y] = (y === 0 ? totOpenAccDep[0] : totCloseAccDep[y - 1]) + totLinkedDep[y];
+    totNetBlock[y] = Math.max(0, totCloseGross[y] - totCloseAccDep[y]);
+  }
+
+  // 4. Form I: Operating Statement (P&L)
+  const f1 = {
+    domesticSales: [...st.pnl.domesticSales],
+    exportSales: [...st.pnl.exportSales],
+    exciseReturns: [...st.pnl.exciseReturns],
+    netSales: [],
+    salesGrowthPct: [null],
+    otherOpInc: [...st.pnl.otherOpInc],
+    totalOpInc: [],
+
+    openingStock: [],
+    purchasesRm: [...st.pnl.purchasesRm],
+    directWagesMfg: [...st.pnl.directWagesMfg],
+    closingStock: [...st.pnl.closingStock],
+    costOfSales: [],
+    grossProfit: [],
+
+    sgaExpenses: [...st.pnl.sgaExpenses],
+    ebitda: [],
+    depreciation: [...totLinkedDep],
+    ebit: [],
+
+    interestTl: tlSummary7.map(x => Math.round(x.linkedInterest)),
+    interestOdcc: odLinkedInterest.map(v => Math.round(v)),
+    otherBankChg: [...st.pnl.otherBankChg],
+    totalInterest: [],
+
+    operatingPbt: [],
+    nonOpIncome: [...st.pnl.nonOpIncome],
+    pbt: [],
+    taxProvision: [],
+    pat: [],
+    dividends: [...st.pnl.dividends],
+    retainedPat: []
+  };
+
+  for (let y = 0; y < 7; y++) {
+    const netS = (Number(f1.domesticSales[y]) || 0) + (Number(f1.exportSales[y]) || 0) - (Number(f1.exciseReturns[y]) || 0);
+    if (y > 0) {
+      const prevNetS = f1.netSales[y - 1];
+      f1.salesGrowthPct.push(prevNetS > 0.001 ? +(((netS - prevNetS) / prevNetS) * 100).toFixed(2) : 0);
+    }
+    const totInc = netS + (Number(f1.otherOpInc[y]) || 0);
+    const openStk = (y > 0 && st.meta.autoOpenStock)
+      ? (Number(f1.closingStock[y - 1]) || 0)
+      : (Number(st.pnl.openingStock[y]) || 0);
+    const closeStk = Number(f1.closingStock[y]) || 0;
+    const cogs = openStk + (Number(f1.purchasesRm[y]) || 0) + (Number(f1.directWagesMfg[y]) || 0) - closeStk;
+    const gp = totInc - cogs;
+    const ebitda = gp - (Number(f1.sgaExpenses[y]) || 0);
+    const ebit = ebitda - (Number(f1.depreciation[y]) || 0);
+    const totInt = f1.interestTl[y] + f1.interestOdcc[y] + (Number(f1.otherBankChg[y]) || 0);
+    const opPbt = ebit - totInt;
+    const pbt = opPbt + (Number(f1.nonOpIncome[y]) || 0);
+
+    let tax = Number(st.pnl.taxProvision[y]) || 0;
+    const autoTaxApplies = st.meta.autoTaxProj && (st.meta.autoTaxMode === "ALL_1_7" ? y >= 0 : y >= 1);
+    if (autoTaxApplies) {
+      tax = pbt > 0 ? Math.round(pbt * ((Number(st.meta.taxRate) || 0) / 100)) : 0;
+    }
+    const pat = pbt - tax;
+    const ret = pat - (Number(f1.dividends[y]) || 0);
+
+    f1.openingStock.push(openStk);
+    f1.netSales.push(netS);
+    f1.totalOpInc.push(totInc);
+    f1.costOfSales.push(cogs);
+    f1.grossProfit.push(gp);
+    f1.ebitda.push(ebitda);
+    f1.ebit.push(ebit);
+    f1.totalInterest.push(totInt);
+    f1.operatingPbt.push(opPbt);
+    f1.pbt.push(pbt);
+    f1.taxProvision.push(tax);
+    f1.pat.push(pat);
+    f1.retainedPat.push(ret);
+  }
+
+  // 5. Form II: Balance Sheet
+  const f2 = {
+    openNetWorth: [],
+    capitalIntroduced: [...(st.bs.capitalIntroduced || [0, 0, 0, 0, 0, 0, 0])],
+    netProfitPat: [...f1.pat],
+    capitalWithdrawal: [...st.pnl.dividends],
+    shareCapital: [],
+    reserves: [],
+    netWorth: [],
+
+    tlNonCurrent: tlSummary7.map(x => +x.nonCurrent.toFixed(2)),
+    unsecuredLoans: [...st.bs.unsecuredLoans],
+    deferredTax: [...st.bs.deferredTax],
+    totalNonCurrLiab: [],
+
+    odccClosing: odTotalClosing.map(v => +v.toFixed(2)),
+    cmltd: tlSummary7.map(x => +x.cmltd.toFixed(2)),
+    sundryCreditors: [...st.bs.sundryCreditors],
+    advCustomers: [...st.bs.advCustomers],
+    statutoryOther: [...st.bs.statutoryOther],
+    taxProvisionBs: [...f1.taxProvision],
+    totalCurrLiab: [],
+
+    totalOutsideLiab: [],
+    totalLiabilities: [],
+
+    grossFa: [...totCloseGross],
+    accDep: [...totCloseAccDep],
+    netFa: [...totNetBlock],
+    cwip: [...st.bs.cwip],
+    nonCurrInv: [...st.bs.nonCurrInv],
+    totalNonCurrAssets: [],
+
+    inventory: [...f1.closingStock],
+    debtors: [...st.bs.debtors],
+    cashBank: [...st.bs.cashBank],
+    advSuppliers: [...st.bs.advSuppliers],
+    otherCurrAssets: [...st.bs.otherCurrAssets],
+    totalCurrAssets: [],
+
+    totalAssets: [],
+    diff: []
+  };
+
+  for (let y = 0; y < 7; y++) {
+    const openNw = y === 0 ? (Number(st.bs.openNetWorthYr1) || 0) : f2.netWorth[y - 1];
+    const capIntro = Number(f2.capitalIntroduced[y]) || 0;
+    const netPat = Number(f1.pat[y]) || 0;
+    const capWithd = Number(st.pnl.dividends[y]) || 0;
+
+    const nw = +(openNw + capIntro + netPat - capWithd).toFixed(2);
+
+    const isCorporate = st.meta.constitution === "Private Limited Company" || st.meta.constitution === "Public Limited Company";
+    const prevCap = y === 0 ? (Number(st.bs.shareCapital[0]) || 0) : f2.shareCapital[y - 1];
+    const sc = isCorporate ? +(prevCap + capIntro).toFixed(2) : nw;
+    const res = isCorporate ? +(nw - sc).toFixed(2) : 0;
+
+    f2.openNetWorth.push(openNw);
+    f2.shareCapital.push(sc);
+    f2.reserves.push(res);
+    f2.netWorth.push(nw);
+
+    const totNcl = f2.tlNonCurrent[y] + (Number(f2.unsecuredLoans[y]) || 0) + (Number(f2.deferredTax[y]) || 0);
+    const totCl = f2.odccClosing[y] + f2.cmltd[y] + (Number(f2.sundryCreditors[y]) || 0) +
+                  (Number(f2.advCustomers[y]) || 0) + (Number(f2.statutoryOther[y]) || 0) + (Number(f2.taxProvisionBs[y]) || 0);
+    const tol = totNcl + totCl;
+    const totL = nw + tol;
+
+    const totNca = f2.netFa[y] + (Number(f2.cwip[y]) || 0) + (Number(f2.nonCurrInv[y]) || 0);
+    const totCa = (Number(f2.inventory[y]) || 0) + (Number(f2.debtors[y]) || 0) + (Number(f2.cashBank[y]) || 0) +
+                  (Number(f2.advSuppliers[y]) || 0) + (Number(f2.otherCurrAssets[y]) || 0);
+    const totA = totNca + totCa;
+
+    f2.totalNonCurrLiab.push(totNcl);
+    f2.totalCurrLiab.push(totCl);
+    f2.totalOutsideLiab.push(tol);
+    f2.totalLiabilities.push(totL);
+
+    f2.totalNonCurrAssets.push(totNca);
+    f2.totalCurrAssets.push(totCa);
+    f2.totalAssets.push(totA);
+    f2.diff.push(totA - totL);
+  }
+
+  // 6. Form III & IV: Working Capital & MPBF
+  const f4 = {
+    totalCa: [...f2.totalCurrAssets],
+    otherClExclBank: [],
+    wcg: [],
+    actualNwc: [],
+    sanctionedOdLimit: [...odTotalLimit],
+    availedOdcc: [...f2.odccClosing],
+    minNwcM1: [],
+    mpbfM1: [],
+    excessM1: [],
+    minNwcM2: [],
+    mpbfM2: [],
+    excessM2: []
+  };
+
+  for (let y = 0; y < 7; y++) {
+    const ca = f2.totalCurrAssets[y];
+    const ocl = f2.totalCurrLiab[y] - f2.odccClosing[y];
+    const wcg = ca - ocl;
+    const nwc = ca - f2.totalCurrLiab[y];
+
+    const m1Nwc = 0.25 * wcg;
+    const m1Mpbf = Math.max(0, wcg - m1Nwc);
+    const m1Ex = f2.odccClosing[y] - m1Mpbf;
+
+    const m2Nwc = 0.25 * ca;
+    const m2Mpbf = Math.max(0, wcg - m2Nwc);
+    const m2Ex = f2.odccClosing[y] - m2Mpbf;
+
+    f4.otherClExclBank.push(ocl);
+    f4.wcg.push(wcg);
+    f4.actualNwc.push(nwc);
+    f4.minNwcM1.push(m1Nwc);
+    f4.mpbfM1.push(m1Mpbf);
+    f4.excessM1.push(m1Ex);
+    f4.minNwcM2.push(m2Nwc);
+    f4.mpbfM2.push(m2Mpbf);
+    f4.excessM2.push(m2Ex);
+  }
+
+  // 7. Form V: Fund Flow & Cash Flow Statement
+  const f5 = {
+    pat: [0], dep: [0], incCap: [0], incTl: [0], incOtherNcl: [0], decNca: [0], totalSources: [0],
+    capex: [0], repTl: [0], decOtherNcl: [0], incInv: [0], divPaid: [0], totalUses: [0],
+    netSurplus: [0], changeNwc: [0]
+  };
+
+  const cf = {
+    pbt: [0], dep: [0], intExp: [0], opBeforeWc: [0],
+    dInv: [0], dDeb: [0], dOca: [0], dOcl: [0], cashOps: [0], taxPaid: [0], netOp: [0],
+    capexOut: [0], invOut: [0], netInv: [0],
+    capIn: [0], tlIn: [0], tlOut: [0], unsecNet: [0], odccNet: [0], intOut: [0], divOut: [0], netFin: [0],
+    netCashChange: [0], openCash: [0], closeCashCalc: [0], closeCashBs: [f2.cashBank[0]]
+  };
+
+  for (let y = 1; y < 7; y++) {
+    const pat = f1.pat[y];
+    const dep = f1.depreciation[y];
+    const incCap = Math.max(0, Number(f2.capitalIntroduced[y]) || 0);
+    const decCap = Math.max(0, -(Number(f2.capitalIntroduced[y]) || 0));
+
+    const prevTl = f2.tlNonCurrent[y - 1] + f2.cmltd[y - 1];
+    const currTl = f2.tlNonCurrent[y] + f2.cmltd[y];
+    const repTl = tlSummary7[y].principalRepaid;
+    const raisedTl = Math.max(0, currTl - prevTl + repTl);
+
+    const prevOncl = f2.unsecuredLoans[y - 1] + f2.deferredTax[y - 1];
+    const currOncl = f2.unsecuredLoans[y] + f2.deferredTax[y];
+    const incOncl = Math.max(0, currOncl - prevOncl);
+    const decOncl = Math.max(0, prevOncl - currOncl);
+
+    const dFa = (f2.grossFa[y] + f2.cwip[y]) - (f2.grossFa[y - 1] + f2.cwip[y - 1]);
+    const capex = Math.max(0, dFa);
+    const decFa = Math.max(0, -dFa);
+
+    const dInvst = f2.nonCurrInv[y] - f2.nonCurrInv[y - 1];
+    const incInv = Math.max(0, dInvst);
+    const decInv = Math.max(0, -dInvst);
+
+    const div = f1.dividends[y] + decCap;
+
+    const totSrc = pat + dep + incCap + raisedTl + incOncl + decFa + decInv;
+    const totUse = capex + repTl + decOncl + incInv + div;
+    const surp = totSrc - totUse;
+    const dNwc = f4.actualNwc[y] - f4.actualNwc[y - 1];
+
+    f5.pat.push(pat); f5.dep.push(dep); f5.incCap.push(incCap); f5.incTl.push(raisedTl);
+    f5.incOtherNcl.push(incOncl); f5.decNca.push(decFa + decInv); f5.totalSources.push(totSrc);
+    f5.capex.push(capex); f5.repTl.push(repTl); f5.decOtherNcl.push(decOncl);
+    f5.incInv.push(incInv); f5.divPaid.push(div); f5.totalUses.push(totUse);
+    f5.netSurplus.push(surp); f5.changeNwc.push(dNwc);
+
+    const pbt = f1.pbt[y];
+    const intE = f1.totalInterest[y];
+    const opB = pbt + dep + intE;
+    const dInv = -(f2.inventory[y] - f2.inventory[y - 1]);
+    const dDeb = -(f2.debtors[y] - f2.debtors[y - 1]);
+    const dOca = -((f2.advSuppliers[y] + f2.otherCurrAssets[y]) - (f2.advSuppliers[y - 1] + f2.otherCurrAssets[y - 1]));
+    const prevOcl = f2.sundryCreditors[y - 1] + f2.advCustomers[y - 1] + f2.statutoryOther[y - 1] + f2.taxProvisionBs[y - 1];
+    const currOcl = f2.sundryCreditors[y] + f2.advCustomers[y] + f2.statutoryOther[y] + f2.taxProvisionBs[y];
+    const dOcl = currOcl - prevOcl;
+
+    const cOps = opB + dInv + dDeb + dOca + dOcl;
+    const tPaid = -f1.taxProvision[y];
+    const nOp = cOps + tPaid;
+
+    const nInv = -dFa - dInvst;
+    const dOd = f2.odccClosing[y] - f2.odccClosing[y - 1];
+    const nFin = (incCap - decCap) + raisedTl - repTl + (currOncl - prevOncl) + dOd - intE - f1.dividends[y];
+
+    const nChg = nOp + nInv + nFin;
+    const opC = f2.cashBank[y - 1];
+    const clC = opC + nChg;
+
+    cf.pbt.push(pbt); cf.dep.push(dep); cf.intExp.push(intE); cf.opBeforeWc.push(opB);
+    cf.dInv.push(dInv); cf.dDeb.push(dDeb); cf.dOca.push(dOca); cf.dOcl.push(dOcl);
+    cf.cashOps.push(cOps); cf.taxPaid.push(tPaid); cf.netOp.push(nOp);
+    cf.capexOut.push(-dFa); cf.invOut.push(-dInvst); cf.netInv.push(nInv);
+    cf.capIn.push(incCap - decCap); cf.tlIn.push(raisedTl); cf.tlOut.push(-repTl);
+    cf.unsecNet.push(currOncl - prevOncl); cf.odccNet.push(dOd); cf.intOut.push(-intE);
+    cf.divOut.push(-f1.dividends[y]); cf.netFin.push(nFin);
+    cf.netCashChange.push(nChg); cf.openCash.push(opC); cf.closeCashCalc.push(clC);
+    cf.closeCashBs.push(f2.cashBank[y]);
+  }
+
+  // 8. DSCR & Ratio Analysis
+  const dscr = {
+    pat: [...f1.pat],
+    dep: [...f1.depreciation],
+    intTl: [...f1.interestTl],
+    intOd: [...f1.interestOdcc],
+    accrualsTl: [],
+    accrualsGross: [],
+    prinTl: tlSummary7.map(x => x.principalRepaid),
+    dsTl: [],
+    dsGross: [],
+    ratioTl: [],
+    ratioGross: [],
+    avgTlDscr: 0,
+    avgGrossDscr: 0
+  };
+
+  let sumAccTl = 0, sumDsTl = 0, sumAccGr = 0, sumDsGr = 0;
+  for (let y = 0; y < 7; y++) {
+    const aTl = dscr.pat[y] + dscr.dep[y] + dscr.intTl[y];
+    const aGr = aTl + dscr.intOd[y];
+    const sTl = dscr.prinTl[y] + dscr.intTl[y];
+    const sGr = sTl + dscr.intOd[y];
+
+    dscr.accrualsTl.push(aTl);
+    dscr.accrualsGross.push(aGr);
+    dscr.dsTl.push(sTl);
+    dscr.dsGross.push(sGr);
+    dscr.ratioTl.push(sTl > 0.001 ? aTl / sTl : null);
+    dscr.ratioGross.push(sGr > 0.001 ? aGr / sGr : null);
+
+    if (sTl > 0.001) { sumAccTl += aTl; sumDsTl += sTl; }
+    if (sGr > 0.001) { sumAccGr += aGr; sumDsGr += sGr; }
+  }
+  dscr.avgTlDscr = sumDsTl > 0.001 ? sumAccTl / sumDsTl : 0;
+  dscr.avgGrossDscr = sumDsGr > 0.001 ? sumAccGr / sumDsGr : 0;
+
+  const ratios = {
+    currentRatio: [],
+    quickRatio: [],
+    nwc: [...f4.actualNwc],
+    ltDebtEquity: [],
+    totDebtEquity: [],
+    tolTnw: [],
+    icr: [],
+    facr: [],
+    gpMargin: [],
+    ebitdaMargin: [],
+    npMargin: [],
+    roce: [],
+    roe: [],
+    invDays: [],
+    debDays: [],
+    credDays: []
+  };
+
+  for (let y = 0; y < 7; y++) {
+    const ca = f2.totalCurrAssets[y];
+    const cl = f2.totalCurrLiab[y];
+    const inv = f2.inventory[y];
+    const nw = f2.netWorth[y];
+    const ltDebt = f2.tlNonCurrent[y] + f2.cmltd[y];
+    const totDebt = ltDebt + f2.odccClosing[y] + f2.unsecuredLoans[y];
+    const tol = f2.totalOutsideLiab[y];
+    const ebit = f1.ebit[y];
+    const ebitda = f1.ebitda[y];
+    const gp = f1.grossProfit[y];
+    const pat = f1.pat[y];
+    const totInt = f1.totalInterest[y];
+    const netSales = f1.netSales[y];
+    const totOpInc = f1.totalOpInc[y];
+    const cogs = f1.costOfSales[y];
+    const purch = f1.purchasesRm[y];
+    const nfa = f2.netFa[y];
+    const capEmp = nw + f2.totalNonCurrLiab[y] + f2.odccClosing[y];
+
+    ratios.currentRatio.push(cl > 0 ? ca / cl : 0);
+    ratios.quickRatio.push(cl > 0 ? (ca - inv) / cl : 0);
+    ratios.ltDebtEquity.push(nw > 0 ? ltDebt / nw : 0);
+    ratios.totDebtEquity.push(nw > 0 ? totDebt / nw : 0);
+    ratios.tolTnw.push(nw > 0 ? tol / nw : 0);
+    ratios.icr.push(totInt > 0 ? ebit / totInt : 0);
+    ratios.facr.push(ltDebt > 0 ? nfa / ltDebt : 0);
+
+    ratios.gpMargin.push(totOpInc > 0 ? (gp / totOpInc) * 100 : 0);
+    ratios.ebitdaMargin.push(totOpInc > 0 ? (ebitda / totOpInc) * 100 : 0);
+    ratios.npMargin.push(totOpInc > 0 ? (pat / totOpInc) * 100 : 0);
+    ratios.roce.push(capEmp > 0 ? (ebit / capEmp) * 100 : 0);
+    ratios.roe.push(nw > 0 ? (pat / nw) * 100 : 0);
+
+    ratios.invDays.push(cogs > 0 ? (inv / cogs) * 365 : 0);
+    ratios.debDays.push(netSales > 0 ? (f2.debtors[y] / netSales) * 365 : 0);
+    ratios.credDays.push(purch > 0 ? (f2.sundryCreditors[y] / purch) * 365 : 0);
+  }
+
+  return {
+    monthlyRows, tlSummary7,
+    odFacDetails, odTotalLimit, odTotalClosing, odScheduleInterest, odLinkedInterest,
+    depBlockDetails, totOpenGross, totAdditions, totDeletions, totCloseGross, totOpenAccDep, totSchedDep, totLinkedDep, totCloseAccDep, totNetBlock,
+    f1, f2, f4, f5, cf, dscr, ratios
+  };
+}
+
+/* ============================================================================
+   UI RENDERING & EVENT HANDLERS
+============================================================================ */
+function renderHeaderRow(firstLabel) {
+  return `
+    <thead>
+      <tr>
+        <th>${firstLabel}<div style="font-size:10px; font-weight:400; color:#94a3b8;">(₹ in ${state.meta.unit})</div></th>
+        ${state.years.map(yr => {
+          const cls = yr.basis === "Audited" ? "yr-aud" : yr.basis === "Estimated" ? "yr-est" : "yr-prj";
+          return `
+            <th>
+              <div>${yr.label}</div>
+              <span class="yr-badge ${cls}">${yr.basis}</span>
+            </th>
+          `;
+        }).join("")}
+      </tr>
+    </thead>
+  `;
+}
+
+function renderKpiStrip(c) {
+  const mismatchCount = c.f2.diff.filter(d => Math.abs(d) >= 0.01).length;
+  const tallyClass = mismatchCount === 0 ? "ok" : "err";
+  const tallyText = mismatchCount === 0 ? "ALL 7 YEARS TALLIED ✓" : `${mismatchCount} YEAR(S) MISMATCH`;
+
+  document.getElementById("kpiStripContainer").innerHTML = `
+    <div class="kpi-pill">
+      <span class="lbl">Avg Term Loan DSCR:</span>
+      <span class="val num">${fmt(c.dscr.avgTlDscr)}x</span>
+    </div>
+    <div class="kpi-pill">
+      <span class="lbl">Avg Gross DSCR (Incl. OD/CC):</span>
+      <span class="val num">${fmt(c.dscr.avgGrossDscr)}x</span>
+    </div>
+    <div class="kpi-pill">
+      <span class="lbl">Yr 3 Current Ratio:</span>
+      <span class="val num">${fmt(c.ratios.currentRatio[2])}x</span>
+    </div>
+    <div class="kpi-pill">
+      <span class="lbl">Yr 3 Total Debt / Equity:</span>
+      <span class="val num">${fmt(c.ratios.totDebtEquity[2])}x</span>
+    </div>
+    <div class="kpi-pill ${tallyClass}">
+      <span class="lbl">Balance Sheet Status:</span>
+      <span class="val">${tallyText}</span>
+    </div>
+  `;
+}
+
+window.switchTab = function(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+  });
+  renderCurrentTab();
+};
+
+function renderCurrentTab() {
+  const c = computeModelForState(state);
+  renderKpiStrip(c);
+  const view = document.getElementById("tabView");
+
+  if (currentTab === "tl") view.innerHTML = renderTermLoanTab(c);
+  else if (currentTab === "odcc") view.innerHTML = renderOdccTab(c);
+  else if (currentTab === "dep") view.innerHTML = renderDepreciationTab(c);
+  else if (currentTab === "form1") view.innerHTML = renderForm1Tab(c);
+  else if (currentTab === "form2") view.innerHTML = renderForm2Tab(c);
+  else if (currentTab === "form34") view.innerHTML = renderForm34Tab(c);
+  else if (currentTab === "form5cf") view.innerHTML = renderForm5CfTab(c);
+  else if (currentTab === "dscr") view.innerHTML = renderDscrRatiosTab(c);
+}
+
+/* ---------------- TAB 1: TERM LOAN & REPAYMENT ---------------- */
+function renderTermLoanTab(c) {
+  const filteredMonths = scheduleFilterYr === "ALL"
+    ? c.monthlyRows
+    : c.monthlyRows.filter(m => String(m.yrIdx) === scheduleFilterYr);
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Term Loan Facilities &amp; Repayment Parameters</h2>
+          <p>Add one or more Term Loans. Interest auto-links to Form I (P&amp;L), and Closing Balance automatically splits into Current Liabilities (CMLTD) &amp; Non-Current Liabilities in Form II (Balance Sheet).</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm no-print" onclick="addTermLoan()">+ Add Term Loan</button>
+      </div>
+      <div class="card-body">
+        ${state.termLoans.map((loan, idx) => `
+          <div class="facility-box">
+            <div class="facility-head">
+              <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:240px;">
+                <span style="background:#dbeafe; color:#1e40af; font-weight:700; padding:3px 8px; border-radius:5px; font-size:11px;">TL-${idx + 1}</span>
+                <input type="text" value="${escapeHtml(loan.name)}" onchange="updateTl(${idx}, 'name', this.value)"
+                  style="font-weight:700; border:1px solid #cbd5e1; border-radius:5px; padding:4px 8px; width:100%; max-width:340px;">
+              </div>
+              ${state.termLoans.length > 1 ? `<button type="button" class="btn-danger-soft btn-sm no-print" onclick="removeTermLoan(${idx})">Remove Loan</button>` : ""}
+            </div>
+            <div class="param-grid">
+              <div class="param-item">
+                <label>Principal Amount (₹ ${state.meta.unit})</label>
+                <input type="number" step="0.01" value="${loan.principal}" onchange="updateTl(${idx}, 'principal', this.value)">
+              </div>
+              <div class="param-item">
+                <label>Interest Rate (% p.a.)</label>
+                <input type="number" step="0.05" value="${loan.rate}" onchange="updateTl(${idx}, 'rate', this.value)">
+              </div>
+              <div class="param-item">
+                <label>Repayment Tenure (Months)</label>
+                <input type="number" step="1" value="${loan.tenureMonths}" onchange="updateTl(${idx}, 'tenureMonths', this.value)">
+              </div>
+              <div class="param-item">
+                <label>Moratorium Period (Months)</label>
+                <input type="number" step="1" value="${loan.moratoriumMonths}" onchange="updateTl(${idx}, 'moratoriumMonths', this.value)">
+              </div>
+              <div class="param-item">
+                <label>Disbursement Financial Year</label>
+                <select onchange="updateTl(${idx}, 'startYearIdx', this.value)">
+                  ${state.years.map((yr, yIdx) => `<option value="${yIdx}" ${Number(loan.startYearIdx) === yIdx ? "selected" : ""}>${yr.label} (${yr.basis})</option>`).join("")}
+                </select>
+              </div>
+              <div class="param-item">
+                <label>Disbursement Month</label>
+                <select onchange="updateTl(${idx}, 'startMonthIdx', this.value)">
+                  ${MONTHS_FY.map((mName, mIdx) => `<option value="${mIdx}" ${Number(loan.startMonthIdx) === mIdx ? "selected" : ""}>${mName} (Month ${mIdx + 1})</option>`).join("")}
+                </select>
+              </div>
+              <div class="param-item">
+                <label>Repayment Method</label>
+                <select onchange="updateTl(${idx}, 'method', this.value)">
+                  <option value="FIXED_PRINCIPAL" ${loan.method === "FIXED_PRINCIPAL" ? "selected" : ""}>Fixed Principal + Reducing Interest</option>
+                  <option value="EMI" ${loan.method === "EMI" ? "selected" : ""}>Equated Monthly Installment (EMI)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Annual Term Loan Summary &amp; Balance Sheet Liability Classification (7 Years)</h2>
+          <p>Current Liabilities (CMLTD) = Principal payable in the next 12 months. Non-Current Liabilities = Closing Balance payable beyond 12 months. Annual interest is rounded off to nearest ₹.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Term Loan Schedule & Liability Classification")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">A. Annual Term Loan Movement (Consolidated)</td></tr>
+            <tr class="r-norm"><td>Opening Term Loan Balance</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.opening)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Add: Fresh Term Loan Disbursement</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.disbursement)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Less: Principal Repaid during Year</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.principalRepaid)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>Closing Term Loan Outstanding (Total)</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.closing)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">B. Year-End Balance Sheet Classification (Auto-Linked to Form II)</td></tr>
+            <tr class="r-link"><td>Current Liabilities: CMLTD (Next 12 Months Principal) 🔗</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.cmltd)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>Non-Current Liabilities: Long-Term Debt (&gt; 12 Months) 🔗</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.nonCurrent)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Total Classified Term Loan Liability (Check)</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.cmltd + x.nonCurrent)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">C. Annual Interest Computation &amp; P&amp;L Linkage (Rounded Off &amp; Linked to Form I)</td></tr>
+            <tr class="r-norm"><td>Schedule Computed Term Loan Interest (Rounded)</td>${c.tlSummary7.map(x => `<td class="val-cell">${fmt(x.scheduleInterest)}</td>`).join("")}</tr>
+            <tr class="r-norm no-print">
+              <td>Interest Override Mode (for Historical Audited/Est Years)</td>
+              ${state.tlInterestOverride.map((ov, y) => `
+                <td style="text-align:right;">
+                  <button type="button" class="btn-sm ${ov ? "btn-primary" : "btn-outline"}" onclick="toggleTlOverride(${y})">
+                    ${ov ? "Manual Entry" : "Auto Schedule"}
+                  </button>
+                </td>
+              `).join("")}
+            </tr>
+            <tr class="r-link">
+              <td>Term Loan Interest Linked to Form I (P&amp;L) 🔗</td>
+              ${c.tlSummary7.map((x, y) => state.tlInterestOverride[y]
+                ? `<td><input type="number" step="1" class="grid-input" value="${Math.round(Number(state.tlManualInterest[y]) || 0)}" onchange="updateTlManualInt(${y}, this.value)"></td>`
+                : `<td class="val-cell">${fmt(x.linkedInterest)}</td>`
+              ).join("")}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Month-by-Month Amortization Schedule (${filteredMonths.length} Installment Rows)</h2>
+          <p>Detailed monthly interest, principal repayment, and reducing balance across the 7-year CMA horizon.</p>
+        </div>
+        <div class="no-print" style="display:flex; align-items:center; gap:8px;">
+          <label style="font-size:12px; font-weight:600;">Filter Year:</label>
+          <select onchange="window.setScheduleFilterYr(this.value)" style="padding:5px 8px; border-radius:5px; border:1px solid #cbd5e1; font-size:12px;">
+            <option value="ALL" ${scheduleFilterYr === "ALL" ? "selected" : ""}>All 7 Financial Years</option>
+            ${state.years.map((yr, idx) => `<option value="${idx}" ${scheduleFilterYr === String(idx) ? "selected" : ""}>${yr.label} (${yr.basis})</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height: 420px; overflow-y: auto;">
+        <table class="cma-grid">
+          <thead>
+            <tr>
+              <th>Facility &amp; Month #</th>
+              <th style="text-align:left;">Financial Year</th>
+              <th style="text-align:left;">Month</th>
+              <th style="text-align:left;">Phase</th>
+              <th>Opening Balance</th>
+              <th>Principal Repaid</th>
+              <th>Interest</th>
+              <th>Total Installment</th>
+              <th>Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredMonths.length === 0 ? `<tr><td colspan="9" style="text-align:center; padding:18px; color:#64748b;">No active installments in selected period.</td></tr>` :
+              filteredMonths.map(m => `
+                <tr class="r-norm">
+                  <td><strong>${escapeHtml(m.loanName)}</strong> — M${m.loanMonth}</td>
+                  <td>${m.fyLabel}</td>
+                  <td>${m.monthName}</td>
+                  <td>${m.phase}</td>
+                  <td class="val-cell">${fmt(m.opening)}</td>
+                  <td class="val-cell">${fmt(m.principal)}</td>
+                  <td class="val-cell">${fmt(m.interest)}</td>
+                  <td class="val-cell"><strong>${fmt(m.installment)}</strong></td>
+                  <td class="val-cell"><strong>${fmt(m.closing)}</strong></td>
+                </tr>
+              `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 2: OVERDRAFT / CASH CREDIT (OD/CC) ---------------- */
+function renderOdccTab(c) {
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Overdraft / Cash Credit (OD / CC) Working Capital Facilities</h2>
+          <p>Enter Sanctioned Limit and Year-End Utilized / Closing Balance directly. Annual Interest is rounded off and auto-linked to Form I (P&amp;L) and Closing Balance to Form II (Current Liabilities).</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm no-print" onclick="addOdccFacility()">+ Add OD / CC / WCDL Facility</button>
+      </div>
+      <div class="card-body">
+        ${c.odFacDetails.map((fac, fIdx) => `
+          <div class="facility-box">
+            <div class="facility-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                <span style="background:#e0f2fe; color:#0369a1; font-weight:700; padding:3px 8px; border-radius:5px; font-size:11px;">WC-${fIdx + 1}</span>
+                <input type="text" value="${escapeHtml(fac.name)}" onchange="updateOdccMeta(${fIdx}, 'name', this.value)"
+                  style="font-weight:700; border:1px solid #cbd5e1; border-radius:5px; padding:4px 8px; width:260px;">
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Interest Rate (% p.a.):</label>
+                <input type="number" step="0.05" value="${fac.rate}" onchange="updateOdccMeta(${fIdx}, 'rate', this.value)"
+                  style="width:75px; padding:4px 6px; border:1px solid #fcd34d; background:#fffbeb; border-radius:5px; font-weight:700; text-align:right;">
+              </div>
+              ${state.odccFacilities.length > 1 ? `<button type="button" class="btn-danger-soft btn-sm no-print" onclick="removeOdccFacility(${fIdx})">Remove</button>` : ""}
+            </div>
+
+            <div class="table-wrap">
+              <table class="cma-grid">
+                ${renderHeaderRow(fac.name)}
+                <tbody>
+                  <tr class="r-norm">
+                    <td>Sanctioned / Proposed Limit (₹ ${state.meta.unit})</td>
+                    ${fac.limits.map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateOdccYear(${fIdx}, 'limits', ${y}, this.value)"></td>`).join("")}
+                  </tr>
+                  <tr class="r-norm">
+                    <td>Year-End Utilized / Closing Balance (₹ ${state.meta.unit})</td>
+                    ${fac.directBal.map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateOdccYear(${fIdx}, 'directBal', ${y}, this.value)"></td>`).join("")}
+                  </tr>
+                  <tr class="r-sub">
+                    <td>Annual Interest @ ${fac.rate}% p.a. (Rounded Off)</td>
+                    ${fac.rowInt.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Consolidated OD / Cash Credit Summary (Auto-Linked to Form I &amp; Form II)</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Consolidated Working Capital Bank Borrowings")}
+          <tbody>
+            <tr class="r-sub"><td>Total Sanctioned OD / CC / WCDL Limits</td>${c.odTotalLimit.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>Closing OD / CC Balance → Linked to Form II (Current Liabilities) 🔗</td>${c.odTotalClosing.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Computed Total OD / CC Interest (Rounded Off)</td>${c.odScheduleInterest.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm no-print">
+              <td>Manual Interest Override (Audited / Estimated Years)</td>
+              ${state.odccInterestOverride.map((ov, y) => `
+                <td style="text-align:right;">
+                  <button type="button" class="btn-sm ${ov ? "btn-primary" : "btn-outline"}" onclick="toggleOdccOverride(${y})">
+                    ${ov ? "Manual Entry" : "Auto Rate"}
+                  </button>
+                </td>
+              `).join("")}
+            </tr>
+            <tr class="r-link">
+              <td>Total OD / CC Interest → Linked to Form I (P&amp;L) 🔗</td>
+              ${c.odLinkedInterest.map((v, y) => state.odccInterestOverride[y]
+                ? `<td><input type="number" step="1" class="grid-input" value="${Math.round(Number(state.odccManualInterest[y]) || 0)}" onchange="updateOdccManualInt(${y}, this.value)"></td>`
+                : `<td class="val-cell">${fmt(v)}</td>`
+              ).join("")}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 3: FIXED ASSETS & DEPRECIATION SCHEDULE ---------------- */
+function renderDepreciationTab(c) {
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Fixed Assets &amp; Depreciation Schedule (Block-Wise WDV / SLM)</h2>
+          <p>Annual Depreciation is rounded off to nearest ₹ and auto-linked to Form I (P&amp;L), while Gross Block, Accumulated Depreciation &amp; Net Block auto-link to Form II (Balance Sheet).</p>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <label style="display:flex; align-items:center; gap:5px; font-size:12px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" ${state.meta.halfYearRule ? "checked" : ""} onchange="window.toggleHalfYearRule(this.checked)">
+            Apply 50% Half-Year Rule on Additions
+          </label>
+          <button type="button" class="btn-primary btn-sm" onclick="addAssetBlock()">+ Add Asset Block</button>
+        </div>
+      </div>
+      <div class="card-body">
+        ${c.depBlockDetails.map((blk, bIdx) => `
+          <div class="facility-box">
+            <div class="facility-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                <span style="background:#fef3c7; color:#92400e; font-weight:700; padding:3px 8px; border-radius:5px; font-size:11px;">FA-${bIdx + 1}</span>
+                <input type="text" value="${escapeHtml(blk.name)}" onchange="updateAssetBlockMeta(${bIdx}, 'name', this.value)"
+                  style="font-weight:700; border:1px solid #cbd5e1; border-radius:5px; padding:4px 8px; width:230px;">
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Method:</label>
+                <select onchange="updateAssetBlockMeta(${bIdx}, 'method', this.value)" style="padding:4px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:12px;">
+                  <option value="WDV" ${blk.method === "WDV" ? "selected" : ""}>WDV (Written Down Value)</option>
+                  <option value="SLM" ${blk.method === "SLM" ? "selected" : ""}>SLM (Straight Line Method)</option>
+                </select>
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Dep. Rate (%):</label>
+                <input type="number" step="0.5" value="${blk.rate}" onchange="updateAssetBlockMeta(${bIdx}, 'rate', this.value)"
+                  style="width:70px; padding:4px 6px; border:1px solid #fcd34d; background:#fffbeb; border-radius:5px; font-weight:700; text-align:right;">
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Yr 1 Open Gross:</label>
+                <input type="number" step="0.01" value="${blk.openGrossYr1}" onchange="updateAssetBlockMeta(${bIdx}, 'openGrossYr1', this.value)"
+                  style="width:85px; padding:4px 6px; border:1px solid #fcd34d; background:#fffbeb; border-radius:5px; font-weight:700; text-align:right;">
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Yr 1 Open Acc. Dep:</label>
+                <input type="number" step="0.01" value="${blk.openAccDepYr1}" onchange="updateAssetBlockMeta(${bIdx}, 'openAccDepYr1', this.value)"
+                  style="width:85px; padding:4px 6px; border:1px solid #fcd34d; background:#fffbeb; border-radius:5px; font-weight:700; text-align:right;">
+              </div>
+              ${state.assetBlocks.length > 1 ? `<button type="button" class="btn-danger-soft btn-sm no-print" onclick="removeAssetBlock(${bIdx})">Remove</button>` : ""}
+            </div>
+
+            <div class="table-wrap">
+              <table class="cma-grid">
+                ${renderHeaderRow(blk.name + " (" + blk.method + " @ " + blk.rate + "%)")}
+                <tbody>
+                  <tr class="r-norm"><td>Opening Gross Block</td>${blk.openGross.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+                  <tr class="r-norm">
+                    <td>Add: Additions / Capex during Year</td>
+                    ${blk.additions.map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateAssetBlockYear(${bIdx}, 'additions', ${y}, this.value)"></td>`).join("")}
+                  </tr>
+                  <tr class="r-norm">
+                    <td>Less: Deletions / Disposals</td>
+                    ${blk.deletions.map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateAssetBlockYear(${bIdx}, 'deletions', ${y}, this.value)"></td>`).join("")}
+                  </tr>
+                  <tr class="r-sub"><td>Closing Gross Block</td>${blk.closeGross.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+                  <tr class="r-norm"><td>Opening Accumulated Depreciation</td>${blk.openAccDep.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+                  <tr class="r-norm"><td>Depreciation for the Year (Rounded Off)</td>${blk.depCharge.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+                  <tr class="r-sub"><td>Closing Accumulated Depreciation</td>${blk.closeAccDep.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+                  <tr class="r-tot"><td>Net Block (Closing WDV)</td>${blk.netBlock.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Consolidated Fixed Assets &amp; Depreciation Summary (Auto-Linked to Form I &amp; Form II)</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Consolidated Fixed Assets & Depreciation")}
+          <tbody>
+            <tr class="r-norm"><td>Total Opening Gross Block</td>${c.totOpenGross.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Total Additions / Capex during Year</td>${c.totAdditions.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Total Deletions / Disposals</td>${c.totDeletions.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>Closing Gross Fixed Assets → Linked to Form II (Line 17) 🔗</td>${c.totCloseGross.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Schedule Computed Depreciation (Rounded Off)</td>${c.totSchedDep.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm no-print">
+              <td>Depreciation Override Mode (Historical Audited/Est Years)</td>
+              ${state.depOverride.map((ov, y) => `
+                <td style="text-align:right;">
+                  <button type="button" class="btn-sm ${ov ? "btn-primary" : "btn-outline"}" onclick="toggleDepOverride(${y})">
+                    ${ov ? "Manual Entry" : "Auto Schedule"}
+                  </button>
+                </td>
+              `).join("")}
+            </tr>
+            <tr class="r-link">
+              <td>Annual Depreciation → Linked to Form I (Line 15) 🔗</td>
+              ${c.totLinkedDep.map((v, y) => state.depOverride[y]
+                ? `<td><input type="number" step="1" class="grid-input" value="${Math.round(Number(state.manualDep[y]) || 0)}" onchange="updateManualDep(${y}, this.value)"></td>`
+                : `<td class="val-cell">${fmt(v)}</td>`
+              ).join("")}
+            </tr>
+            <tr class="r-link"><td>Closing Accumulated Depreciation → Linked to Form II (Line 18) 🔗</td>${c.totCloseAccDep.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Net Fixed Assets (Closing WDV) → Linked to Form II (Line 19) 🔗</td>${c.totNetBlock.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 4: FORM I (P&L OPERATING STATEMENT) ---------------- */
+function renderForm1Tab(c) {
+  const f1 = c.f1;
+  const pnlInputRow = (label, field, disabledArr = []) => `
+    <tr class="r-norm">
+      <td>${label}</td>
+      ${f1[field].map((v, y) => disabledArr[y]
+        ? `<td class="val-cell" style="background:#f1f5f9; font-weight:600;">${fmt(v)}</td>`
+        : `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updatePnl('${field}', ${y}, this.value)"></td>`
+      ).join("")}
+    </tr>
+  `;
+
+  const applyTax = state.meta.autoTaxProj;
+  const isAllYrs = state.meta.autoTaxMode === "ALL_1_7";
+  const taxMask = [
+    applyTax && isAllYrs,
+    applyTax,
+    applyTax,
+    applyTax,
+    applyTax,
+    applyTax,
+    applyTax
+  ];
+  const openStkMask = [false, state.meta.autoOpenStock, state.meta.autoOpenStock, state.meta.autoOpenStock, state.meta.autoOpenStock, state.meta.autoOpenStock, state.meta.autoOpenStock];
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Form I — Operating Statement (Profit &amp; Loss Account)</h2>
+          <p class="no-print">Enter Sales % Change (or edit Sales directly). Last year's Closing Stock auto-maps to current year's Opening Stock, and Closing Stock links directly to Balance Sheet Inventories.</p>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:12px;">
+          <label style="display:flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" ${state.meta.autoOpenStock ? "checked" : ""} onchange="window.toggleAutoOpenStock(this.checked)">
+            Auto-Map Prior Closing Stock → Opening Stock
+          </label>
+          <div style="display:flex; align-items:center; gap:6px; background:#eff6ff; padding:4px 8px; border-radius:6px; border:1px solid #bfdbfe;">
+            <label style="display:flex; align-items:center; gap:4px; font-weight:700; color:#1e3a8a; cursor:pointer;">
+              <input type="checkbox" ${state.meta.autoTaxProj ? "checked" : ""} onchange="window.toggleAutoTaxProj(this.checked)">
+              Auto-Tax:
+            </label>
+            <select onchange="window.updateAutoTaxMode(this.value)" style="padding:2px 5px; border:1px solid #93c5fd; border-radius:4px; font-size:11.5px; background:#fff;">
+              <option value="PROJ_2_7" ${state.meta.autoTaxMode === "PROJ_2_7" ? "selected" : ""}>Yrs 2–7 (Est &amp; Proj)</option>
+              <option value="ALL_1_7" ${state.meta.autoTaxMode === "ALL_1_7" ? "selected" : ""}>All Yrs (1–7)</option>
+            </select>
+            <select onchange="selectTaxRegime(this.value)" style="padding:2px 5px; border:1px solid #93c5fd; border-radius:4px; font-size:11.5px; background:#fff;">
+              <option value="25.17" ${Math.abs(state.meta.taxRate - 25.17) < 0.01 ? "selected" : ""}>Sec 115BAA (25.17%)</option>
+              <option value="17.16" ${Math.abs(state.meta.taxRate - 17.16) < 0.01 ? "selected" : ""}>Sec 115BAB Mfg (17.16%)</option>
+              <option value="29.12" ${Math.abs(state.meta.taxRate - 29.12) < 0.01 ? "selected" : ""}>Domestic Co. &lt;400Cr (29.12%)</option>
+              <option value="34.94" ${Math.abs(state.meta.taxRate - 34.94) < 0.01 ? "selected" : ""}>Firm / LLP (34.94%)</option>
+              <option value="31.20" ${Math.abs(state.meta.taxRate - 31.20) < 0.01 ? "selected" : ""}>Proprietorship 30% Slab (31.20%)</option>
+              <option value="CUSTOM" ${![25.17, 17.16, 29.12, 34.94, 31.20].some(r => Math.abs(state.meta.taxRate - r) < 0.01) ? "selected" : ""}>Custom Rate %</option>
+            </select>
+            <input type="number" step="0.01" value="${state.meta.taxRate}" onchange="window.updateTaxRate(this.value)"
+              style="width:62px; padding:2px 5px; border:1px solid #93c5fd; border-radius:4px; text-align:right; font-weight:700; background:#fff;">%
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Form I: Operating Statement (P&L)")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">A. Gross &amp; Net Operating Revenue</td></tr>
+            <tr class="r-norm">
+              <td><strong>Sales % Change (YoY Growth % — Scales Sales Below)</strong></td>
+              <td class="val-cell" style="color:#64748b;">Base Yr</td>
+              ${f1.salesGrowthPct.slice(1).map((pct, i) => {
+                const y = i + 1;
+                return `<td><input type="number" step="0.1" class="grid-input" value="${Number(pct).toFixed(2)}" onchange="updateSalesGrowthPct(${y}, this.value)"></td>`;
+              }).join("")}
+            </tr>
+            ${pnlInputRow("1. Gross Domestic Sales", "domesticSales")}
+            ${pnlInputRow("2. Export Sales", "exportSales")}
+            ${pnlInputRow("3. Less: Excise Duty / GST / Sales Returns", "exciseReturns")}
+            <tr class="r-sub"><td>4. Net Sales (1 + 2 - 3)</td>${f1.netSales.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${pnlInputRow("5. Other Operating Income / Job Work", "otherOpInc")}
+            <tr class="r-tot"><td>6. Total Operating Income (4 + 5)</td>${f1.totalOpInc.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">B. Cost of Production &amp; Cost of Sales</td></tr>
+            ${pnlInputRow("7. Opening Stock (Auto-Mapped from Prior Closing Stock 🔗)", "openingStock", openStkMask)}
+            ${pnlInputRow("8. Purchases of Raw Materials & Consumables", "purchasesRm")}
+            ${pnlInputRow("9. Direct Wages, Power, Fuel & Manufacturing Exp.", "directWagesMfg")}
+            ${pnlInputRow("10. Less: Closing Stock (Linked to Balance Sheet & Next Open Stock 🔗)", "closingStock")}
+            <tr class="r-sub"><td>11. Cost of Sales (7 + 8 + 9 - 10)</td>${f1.costOfSales.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>12. Gross Profit (6 - 11)</td>${f1.grossProfit.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">C. Operating Overheads, Interest &amp; Net Profit</td></tr>
+            ${pnlInputRow("13. Selling, General & Administrative (SG&A) Expenses", "sgaExpenses")}
+            <tr class="r-sub"><td>14. Operating Profit Before Dep. & Int. (PBDIT / EBITDA)</td>${f1.ebitda.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>15. Depreciation & Amortization (Linked from Depreciation Schedule) 🔗</td>${f1.depreciation.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>16. Profit Before Interest & Tax (PBIT / EBIT)</td>${f1.ebit.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>17. Interest on Term Loans (Linked from Term Loan Schedule) 🔗</td>${f1.interestTl.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>18. Interest on Overdraft / Cash Credit (OD/CC) [Linked] 🔗</td>${f1.interestOdcc.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${pnlInputRow("19. Other Bank Charges, LC/BG Commission & Finance Costs", "otherBankChg")}
+            <tr class="r-sub"><td>20. Total Interest & Finance Charges (17 + 18 + 19)</td>${f1.totalInterest.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>21. Operating Profit Before Tax (16 - 20)</td>${f1.operatingPbt.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${pnlInputRow("22. Non-Operating Income / (Expense) Net", "nonOpIncome")}
+            <tr class="r-sub"><td>23. Profit Before Tax (PBT)</td>${f1.pbt.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${pnlInputRow(`24. Provision for Income Tax (${state.meta.autoTaxProj ? "Auto @ " + state.meta.taxRate + "% — Linked to BS" : "Manual — Linked to BS"}) 🔗`, "taxProvision", taxMask)}
+            <tr class="r-tot"><td>25. Profit After Tax (PAT)</td>${f1.pat.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${pnlInputRow("26. Less: Capital Withdrawal / Drawings / Dividends", "dividends")}
+            <tr class="r-link"><td>27. Net Profit Retained (Added to Balance Sheet Net Worth) 🔗</td>${f1.retainedPat.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 5: FORM II (BALANCE SHEET) ---------------- */
+function renderForm2Tab(c) {
+  const f2 = c.f2;
+  const bsInputRow = (label, field) => `
+    <tr class="r-norm">
+      <td>${label}</td>
+      ${f2[field].map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateBs('${field}', ${y}, this.value)"></td>`).join("")}
+    </tr>
+  `;
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Form II — Analysis of Balance Sheet (Liabilities &amp; Assets)</h2>
+          <p class="no-print">Opening Net Worth rolls forward from prior Closing Net Worth, and Closing Net Worth is auto-populated from Opening + Capital Introduced + Net Profit − Capital Withdrawal.</p>
+        </div>
+        <div class="no-print" style="font-size:11.5px; color:#047857; font-weight:700;">
+          Auto-Populated Net Worth &amp; Roll-Forward Active ✓
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Form II: Analysis of Balance Sheet")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">I. LIABILITIES &amp; NET WORTH</td></tr>
+            <tr class="r-sec"><td colspan="8">A. Net Worth &amp; Capital Reconciliation</td></tr>
+            <tr class="r-norm">
+              <td>1. Opening Balance (Yr 1 Editable; Yrs 2–7 Linked from Prior Closing Net Worth 🔗)</td>
+              <td><input type="number" step="0.01" class="grid-input" value="${Number(f2.openNetWorth[0]).toFixed(2)}" onchange="updateOpenNwYr1(this.value)"></td>
+              ${f2.openNetWorth.slice(1).map(v => `<td class="val-cell" style="background:#ecfdf5; color:#064e3b; font-weight:600;">${fmt(v)}</td>`).join("")}
+            </tr>
+            <tr class="r-norm">
+              <td>2. Add: Capital Introduced</td>
+              ${f2.capitalIntroduced.map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateBs('capitalIntroduced', ${y}, this.value)"></td>`).join("")}
+            </tr>
+            <tr class="r-link">
+              <td>3. Add: Net Profit for the Year (PAT) [Linked from Form I] 🔗</td>
+              ${f2.netProfitPat.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}
+            </tr>
+            <tr class="r-norm">
+              <td>4. Less: Capital Withdrawal / Drawings</td>
+              ${f2.capitalWithdrawal.map((v, y) => `<td><input type="number" step="0.01" class="grid-input" value="${Number(v).toFixed(2)}" onchange="updateCapitalWithdrawal(${y}, this.value)"></td>`).join("")}
+            </tr>
+            <tr class="r-sub">
+              <td>5. Closing Net Worth (Auto-Populated: 1 + 2 + 3 − 4)</td>
+              ${f2.netWorth.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}
+            </tr>
+
+            <tr class="r-sec"><td colspan="8">B. Non-Current Liabilities</td></tr>
+            <tr class="r-link"><td>6. Term Loans (Long-Term &gt; 12 Months) [Linked] 🔗</td>${f2.tlNonCurrent.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${bsInputRow("7. Unsecured Loans / Quasi-Equity from Promoters", "unsecuredLoans")}
+            ${bsInputRow("8. Deferred Tax Liability & Long-Term Provisions", "deferredTax")}
+            <tr class="r-sub"><td>9. Total Non-Current Liabilities (6 + 7 + 8)</td>${f2.totalNonCurrLiab.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">C. Current Liabilities</td></tr>
+            <tr class="r-link"><td>10. Working Capital Borrowings: OD / Cash Credit [Linked] 🔗</td>${f2.odccClosing.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>11. Current Maturities of Term Loan (CMLTD &lt; 12M) [Linked] 🔗</td>${f2.cmltd.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${bsInputRow("12. Sundry Creditors (Trade Payables)", "sundryCreditors")}
+            ${bsInputRow("13. Advance from Customers", "advCustomers")}
+            ${bsInputRow("14. Statutory & Other Current Liabilities", "statutoryOther")}
+            <tr class="r-link"><td>15. Provision for Tax (Linked from Form I P&amp;L) 🔗</td>${f2.taxProvisionBs.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>16. Total Current Liabilities (10 to 15)</td>${f2.totalCurrLiab.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-norm"><td>Total Outside Liabilities (TOL) (9 + 16)</td>${f2.totalOutsideLiab.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>TOTAL LIABILITIES (5 + 9 + 16)</td>${f2.totalLiabilities.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">II. ASSETS</td></tr>
+            <tr class="r-sec"><td colspan="8">D. Non-Current Assets</td></tr>
+            <tr class="r-link"><td>17. Gross Fixed Assets (Linked from Depreciation Schedule) 🔗</td>${f2.grossFa.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>18. Less: Accumulated Depreciation (Linked from Depreciation Schedule) 🔗</td>${f2.accDep.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>19. Net Fixed Assets (17 - 18)</td>${f2.netFa.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${bsInputRow("20. Capital Work-in-Progress (CWIP)", "cwip")}
+            ${bsInputRow("21. Non-Current Investments & Security Deposits", "nonCurrInv")}
+            <tr class="r-sub"><td>22. Total Non-Current Assets (19 + 20 + 21)</td>${f2.totalNonCurrAssets.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">E. Current Assets</td></tr>
+            <tr class="r-link"><td>23. Inventories / Closing Stock (Linked from Form I P&amp;L) 🔗</td>${f2.inventory.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            ${bsInputRow("24. Sundry Debtors (Trade Receivables)", "debtors")}
+            ${bsInputRow("25. Cash & Bank Balances", "cashBank")}
+            ${bsInputRow("26. Advances to Suppliers & Prepaid Expenses", "advSuppliers")}
+            ${bsInputRow("27. Other Current Assets", "otherCurrAssets")}
+            <tr class="r-sub"><td>28. Total Current Assets (23 to 27)</td>${f2.totalCurrAssets.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-tot"><td>TOTAL ASSETS (22 + 28)</td>${f2.totalAssets.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr>
+              <td><strong>Tally Check: Difference (Assets − Liabilities)</strong></td>
+              ${f2.diff.map((d, y) => {
+                const ok = Math.abs(d) < 0.01;
+                return `
+                  <td class="val-cell ${ok ? "tally-ok" : "tally-err"}">
+                    ${ok ? "0.00 (Tallied)" : fmt(d)}
+                    ${!ok ? `<div class="no-print" style="margin-top:3px;"><button type="button" class="btn-outline btn-sm" onclick="autoBalanceCash(${y})">Auto-Balance Cash</button></div>` : ""}
+                  </td>
+                `;
+              }).join("")}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 6: FORM III & IV (WORKING CAPITAL & MPBF) ---------------- */
+function renderForm34Tab(c) {
+  const f2 = c.f2;
+  const f4 = c.f4;
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Form III — Comparative Statement of Current Assets &amp; Current Liabilities</h2>
+          <p>100% auto-linked from Form II (Balance Sheet).</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Form III: Current Assets & Current Liabilities")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">A. Current Assets</td></tr>
+            <tr class="r-link"><td>1. Inventories (RM, WIP & Finished Goods) 🔗</td>${f2.inventory.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>2. Sundry Debtors (Trade Receivables) 🔗</td>${f2.debtors.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>3. Cash & Bank Balances 🔗</td>${f2.cashBank.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>4. Advances to Suppliers & Prepaid Expenses 🔗</td>${f2.advSuppliers.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>5. Other Current Assets 🔗</td>${f2.otherCurrAssets.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Total Current Assets (A)</td>${f2.totalCurrAssets.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">B. Current Liabilities</td></tr>
+            <tr class="r-link"><td>6. Bank Borrowings — Overdraft / Cash Credit (OD/CC) 🔗</td>${f2.odccClosing.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>7. Current Maturities of Long-Term Debt (CMLTD) 🔗</td>${f2.cmltd.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>8. Sundry Creditors (Trade Payables) 🔗</td>${f2.sundryCreditors.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>9. Advance from Customers 🔗</td>${f2.advCustomers.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>10. Statutory & Other Current Liabilities 🔗</td>${f2.statutoryOther.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>11. Provision for Tax 🔗</td>${f2.taxProvisionBs.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Total Current Liabilities (B)</td>${f2.totalCurrLiab.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sub"><td>Net Working Capital (NWC = A − B)</td>${f4.actualNwc.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Form IV — Maximum Permissible Bank Finance (MPBF — Tandon Committee Norms)</h2>
+          <p>Compares Method I (75% of Working Capital Gap) and Method II (75% of Total Current Assets minus OCL) against Sanctioned &amp; Utilized OD/CC.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Form IV: Computation of MPBF")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">1. Working Capital Gap (WCG)</td></tr>
+            <tr class="r-norm"><td>A. Total Current Assets (Form III)</td>${f4.totalCa.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>B. Less: Other Current Liabilities (excl. OD/CC Bank Borrowings)</td>${f4.otherClExclBank.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>C. Working Capital Gap (WCG = A − B)</td>${f4.wcg.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>D. Actual / Projected Net Working Capital (NWC)</td>${f4.actualNwc.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>E1. Sanctioned / Proposed OD / Cash Credit Limit 🔗</td>${f4.sanctionedOdLimit.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>E2. Utilized / Projected OD / CC Outstanding (Form II) 🔗</td>${f4.availedOdcc.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">2. Tandon Committee — Method I (75% of Working Capital Gap)</td></tr>
+            <tr class="r-norm"><td>F. Minimum Stipulated NWC (25% of WCG)</td>${f4.minNwcM1.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>G. Maximum Permissible Bank Finance (MPBF — Method I)</td>${f4.mpbfM1.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>H. Excess Borrowing / (Unutilized MPBF Headroom) (E2 − G)</td>${f4.excessM1.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">3. Tandon Committee — Method II (75% of Total Current Assets − OCL)</td></tr>
+            <tr class="r-norm"><td>I. Minimum Stipulated NWC (25% of Total Current Assets)</td>${f4.minNwcM2.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>J. Maximum Permissible Bank Finance (MPBF — Method II)</td>${f4.mpbfM2.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>K. Excess Borrowing / (Unutilized MPBF Headroom) (E2 − J)</td>${f4.excessM2.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 7: FORM V (FUND FLOW & CASH FLOW) ---------------- */
+function renderForm5CfTab(c) {
+  const f5 = c.f5;
+  const cf = c.cf;
+  const cellYr1Na = (arr, y) => y === 0 ? "—" : fmt(arr[y]);
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Form V — Fund Flow Statement (Sources &amp; Uses of Long-Term Funds)</h2>
+          <p>Computed from Year-on-Year balance sheet movements (Years 2 to 7) and verified against Net Working Capital change.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Form V: Fund Flow Statement")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">A. Sources of Long-Term Funds</td></tr>
+            <tr class="r-norm"><td>1. Profit After Tax (PAT)</td>${f5.pat.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.pat, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>2. Add: Depreciation & Non-Cash Charges</td>${f5.dep.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.dep, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>3. Increase in Share Capital</td>${f5.incCap.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.incCap, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>4. Increase in Term Loans (Disbursements)</td>${f5.incTl.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.incTl, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>5. Increase in Unsecured Loans & Deferred Tax Liab.</td>${f5.incOtherNcl.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.incOtherNcl, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>6. Decrease in Non-Current Assets</td>${f5.decNca.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.decNca, y)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Total Sources of Long-Term Funds (A)</td>${f5.totalSources.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.totalSources, y)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">B. Uses / Application of Long-Term Funds</td></tr>
+            <tr class="r-norm"><td>7. Capital Expenditure (Increase in Gross FA & CWIP)</td>${f5.capex.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.capex, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>8. Repayment of Term Loans</td>${f5.repTl.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.repTl, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>9. Decrease in Unsecured Loans & Deferred Tax Liab.</td>${f5.decOtherNcl.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.decOtherNcl, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>10. Increase in Non-Current Investments</td>${f5.incInv.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.incInv, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>11. Dividends / Partner Drawings Paid</td>${f5.divPaid.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.divPaid, y)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Total Uses of Long-Term Funds (B)</td>${f5.totalUses.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.totalUses, y)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">C. Verification via Net Working Capital (NWC) Movement</td></tr>
+            <tr class="r-sub"><td>Net Long-Term Surplus / (Deficit) (A − B)</td>${f5.netSurplus.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.netSurplus, y)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>Increase / (Decrease) in Net Working Capital (Form III) 🔗</td>${f5.changeNwc.map((_, y) => `<td class="val-cell">${cellYr1Na(f5.changeNwc, y)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Cash Flow Statement (Indirect Method — AS 3 / Ind AS 7)</h2>
+          <p>Reconciles Operating, Investing, and Financing cash flows with Closing Cash &amp; Bank in Form II.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Cash Flow Statement (AS-3 Indirect Method)")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">A. Cash Flow from Operating Activities</td></tr>
+            <tr class="r-norm"><td>Profit Before Tax (PBT)</td>${cf.pbt.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.pbt, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Add: Depreciation & Amortization</td>${cf.dep.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.dep, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Add: Total Interest & Finance Charges</td>${cf.intExp.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.intExp, y)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>Operating Profit Before Working Capital Changes</td>${cf.opBeforeWc.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.opBeforeWc, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>(Increase) / Decrease in Inventories</td>${cf.dInv.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.dInv, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>(Increase) / Decrease in Sundry Debtors</td>${cf.dDeb.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.dDeb, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>(Increase) / Decrease in Advances & Other CA</td>${cf.dOca.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.dOca, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Increase / (Decrease) in Creditors & Other CL</td>${cf.dOcl.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.dOcl, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Less: Income Tax Paid / Provided</td>${cf.taxPaid.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.taxPaid, y)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Net Cash from Operating Activities (A)</td>${cf.netOp.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.netOp, y)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">B. Cash Flow from Investing Activities</td></tr>
+            <tr class="r-norm"><td>Purchase of Fixed Assets & CWIP</td>${cf.capexOut.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.capexOut, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>(Increase) / Decrease in Non-Current Investments</td>${cf.invOut.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.invOut, y)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Net Cash from Investing Activities (B)</td>${cf.netInv.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.netInv, y)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">C. Cash Flow from Financing Activities</td></tr>
+            <tr class="r-norm"><td>Proceeds from Share Capital</td>${cf.capIn.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.capIn, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Proceeds from Term Loans</td>${cf.tlIn.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.tlIn, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Repayment of Term Loans</td>${cf.tlOut.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.tlOut, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Net Change in Unsecured Loans & DTL</td>${cf.unsecNet.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.unsecNet, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Net Change in Overdraft / Cash Credit (OD/CC)</td>${cf.odccNet.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.odccNet, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Interest & Finance Charges Paid</td>${cf.intOut.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.intOut, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Dividends / Drawings Paid</td>${cf.divOut.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.divOut, y)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Net Cash from Financing Activities (C)</td>${cf.netFin.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.netFin, y)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">D. Cash Reconciliation</td></tr>
+            <tr class="r-sub"><td>Net Increase / (Decrease) in Cash (A + B + C)</td>${cf.netCashChange.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.netCashChange, y)}</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Add: Opening Cash & Bank Balance</td>${cf.openCash.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.openCash, y)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Closing Cash & Bank (Computed)</td>${cf.closeCashCalc.map((_, y) => `<td class="val-cell">${cellYr1Na(cf.closeCashCalc, y)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>Closing Cash & Bank (Form II Balance Sheet) 🔗</td>${cf.closeCashBs.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 8: DSCR & RATIO ANALYSIS ---------------- */
+function renderDscrRatiosTab(c) {
+  const d = c.dscr;
+  const r = c.ratios;
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Debt Service Coverage Ratio (DSCR) Statement</h2>
+          <p><strong>Average Term Loan DSCR: ${fmt(d.avgTlDscr)}x</strong> &nbsp;|&nbsp; <strong>Average Gross DSCR (Incl. OD/CC Interest): ${fmt(d.avgGrossDscr)}x</strong></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("DSCR Computation")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">A. Cash Accruals Available for Debt Service</td></tr>
+            <tr class="r-link"><td>1. Profit After Tax (PAT) [Form I] 🔗</td>${d.pat.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>2. Add: Depreciation & Amortization [Form I] 🔗</td>${d.dep.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>3. Add: Interest on Term Loans [Term Loan Schedule] 🔗</td>${d.intTl.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>Cash Accruals for Term Loan Debt Service (1 + 2 + 3)</td>${d.accrualsTl.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>4. Add: Interest on Overdraft / Cash Credit (OD/CC) [OD/CC Module] 🔗</td>${d.intOd.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Gross Cash Accruals Available (1 + 2 + 3 + 4)</td>${d.accrualsGross.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">B. Debt Service Obligations</td></tr>
+            <tr class="r-link"><td>5. Term Loan Principal Repayment [Term Loan Schedule] 🔗</td>${d.prinTl.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>6. Interest on Term Loans [Term Loan Schedule] 🔗</td>${d.intTl.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-sub"><td>Term Loan Debt Service (5 + 6)</td>${d.dsTl.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-link"><td>7. Interest on Overdraft / Cash Credit (OD/CC) [OD/CC Module] 🔗</td>${d.intOd.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+            <tr class="r-tot"><td>Gross Debt Service Obligation (5 + 6 + 7)</td>${d.dsGross.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">C. Annual DSCR (Times)</td></tr>
+            <tr class="r-sub">
+              <td>Term Loan DSCR = (1+2+3) / (5+6)</td>
+              ${d.ratioTl.map(v => `<td class="val-cell">${v === null ? "No TL Svc" : fmt(v) + "x"}</td>`).join("")}
+            </tr>
+            <tr class="r-tot">
+              <td>Gross DSCR = (1+2+3+4) / (5+6+7)</td>
+              ${d.ratioGross.map(v => `<td class="val-cell">${v === null ? "No Debt Svc" : fmt(v) + "x"}</td>`).join("")}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Comprehensive Banking &amp; Credit Ratio Analysis (7-Year Trend)</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cma-grid">
+          ${renderHeaderRow("Financial & Credit Ratios")}
+          <tbody>
+            <tr class="r-sec"><td colspan="8">1. Liquidity Ratios</td></tr>
+            <tr class="r-norm"><td>Current Ratio (CA / CL) [Benchmark ≥ 1.33x]</td>${r.currentRatio.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Quick / Acid-Test Ratio ((CA − Inventory) / CL)</td>${r.quickRatio.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+            <tr class="r-sub"><td>Net Working Capital (NWC) (₹ ${state.meta.unit})</td>${r.nwc.map(v => `<td class="val-cell">${fmt(v)}</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">2. Solvency &amp; Leverage Ratios</td></tr>
+            <tr class="r-norm"><td>Long-Term Debt / Equity Ratio (Term Debt / TNW)</td>${r.ltDebtEquity.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Total Debt / Equity Ratio ((Term Debt + OD/CC + Unsec.) / TNW)</td>${r.totDebtEquity.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+            <tr class="r-norm"><td>TOL / TNW Ratio (Total Outside Liab. / TNW) [Benchmark ≤ 3.00x]</td>${r.tolTnw.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Interest Coverage Ratio (EBIT / Total Interest)</td>${r.icr.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Fixed Asset Coverage Ratio (FACR = Net FA / Term Debt)</td>${r.facr.map(v => `<td class="val-cell">${fmt(v)}x</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">3. Profitability Ratios (%)</td></tr>
+            <tr class="r-norm"><td>Gross Profit Margin (%)</td>${r.gpMargin.map(v => `<td class="val-cell">${fmt(v)}%</td>`).join("")}</tr>
+            <tr class="r-norm"><td>EBITDA / Operating Margin (%)</td>${r.ebitdaMargin.map(v => `<td class="val-cell">${fmt(v)}%</td>`).join("")}</tr>
+            <tr class="r-sub"><td>Net Profit Margin (PAT / Total Operating Income) (%)</td>${r.npMargin.map(v => `<td class="val-cell">${fmt(v)}%</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Return on Capital Employed (ROCE) (%)</td>${r.roce.map(v => `<td class="val-cell">${fmt(v)}%</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Return on Equity (ROE = PAT / TNW) (%)</td>${r.roe.map(v => `<td class="val-cell">${fmt(v)}%</td>`).join("")}</tr>
+
+            <tr class="r-sec"><td colspan="8">4. Working Capital Turnover Efficiency (Days)</td></tr>
+            <tr class="r-norm"><td>Inventory Holding Days ((Inventory / Cost of Sales) × 365)</td>${r.invDays.map(v => `<td class="val-cell">${Math.round(v)} days</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Debtor Collection Days ((Debtors / Net Sales) × 365)</td>${r.debDays.map(v => `<td class="val-cell">${Math.round(v)} days</td>`).join("")}</tr>
+            <tr class="r-norm"><td>Creditor Payment Days ((Creditors / Purchases) × 365)</td>${r.credDays.map(v => `<td class="val-cell">${Math.round(v)} days</td>`).join("")}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   STATE MUTATION & TOOLBAR ACTIONS (WINDOW EXPOSED)
+============================================================================ */
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+window.setScheduleFilterYr = function(v) {
+  scheduleFilterYr = v;
+  renderCurrentTab();
+};
+
+window.toggleHalfYearRule = function(checked) {
+  state.meta.halfYearRule = checked;
+  saveState();
+  renderCurrentTab();
+};
+
+window.toggleAutoOpenStock = function(checked) {
+  state.meta.autoOpenStock = checked;
+  saveState();
+  renderCurrentTab();
+};
+
+window.toggleAutoTaxProj = function(checked) {
+  state.meta.autoTaxProj = checked;
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateAutoTaxMode = function(val) {
+  state.meta.autoTaxMode = val;
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateTaxRate = function(val) {
+  state.meta.taxRate = parseFloat(val) || 0;
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateMeta = function(key, val) {
+  state.meta[key] = val;
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateBaseFy = function(yrVal) {
+  state.meta.baseStartFy = parseInt(yrVal, 10) || 2024;
+  state.years = buildYearLabels(state.meta.baseStartFy);
+  saveState();
+  renderCurrentTab();
+  showToast(`Updated 7-Year horizon starting ${state.years[0].label}`);
+};
+
+window.addTermLoan = function() {
+  state.termLoans.push({
+    id: "tl_" + Date.now(),
+    name: `Term Loan #${state.termLoans.length + 1}`,
+    principal: 50.00,
+    rate: 10.50,
+    tenureMonths: 60,
+    moratoriumMonths: 6,
+    startYearIdx: 2,
+    startMonthIdx: 0,
+    method: "FIXED_PRINCIPAL"
+  });
+  saveState();
+  renderCurrentTab();
+  showToast("Added new Term Loan facility");
+};
+
+window.removeTermLoan = function(idx) {
+  state.termLoans.splice(idx, 1);
+  saveState();
+  renderCurrentTab();
+  showToast("Removed Term Loan facility");
+};
+
+window.updateTl = function(idx, key, rawVal) {
+  if (key === "name" || key === "method") {
+    state.termLoans[idx][key] = rawVal;
+  } else {
+    state.termLoans[idx][key] = parseFloat(rawVal) || 0;
+  }
+  saveState();
+  renderCurrentTab();
+};
+
+window.toggleTlOverride = function(y) {
+  state.tlInterestOverride[y] = !state.tlInterestOverride[y];
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateTlManualInt = function(y, rawVal) {
+  state.tlManualInterest[y] = Math.round(parseFloat(rawVal) || 0);
+  saveState();
+  renderCurrentTab();
+};
+
+window.addOdccFacility = function() {
+  state.odccFacilities.push({
+    id: "od_" + Date.now(),
+    name: `Working Capital Facility #${state.odccFacilities.length + 1}`,
+    rate: 9.75,
+    limits: [0, 0, 25, 25, 25, 25, 25],
+    directBal: [0, 0, 20, 20, 20, 20, 20]
+  });
+  saveState();
+  renderCurrentTab();
+  showToast("Added new OD / Cash Credit facility");
+};
+
+window.removeOdccFacility = function(idx) {
+  state.odccFacilities.splice(idx, 1);
+  saveState();
+  renderCurrentTab();
+  showToast("Removed OD / CC facility");
+};
+
+window.updateOdccMeta = function(idx, key, rawVal) {
+  if (key === "name") {
+    state.odccFacilities[idx][key] = rawVal;
+  } else {
+    state.odccFacilities[idx][key] = parseFloat(rawVal) || 0;
+  }
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateOdccYear = function(idx, field, y, rawVal) {
+  state.odccFacilities[idx][field][y] = parseFloat(rawVal) || 0;
+  saveState();
+  renderCurrentTab();
+};
+
+window.toggleOdccOverride = function(y) {
+  state.odccInterestOverride[y] = !state.odccInterestOverride[y];
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateOdccManualInt = function(y, rawVal) {
+  state.odccManualInterest[y] = Math.round(parseFloat(rawVal) || 0);
+  saveState();
+  renderCurrentTab();
+};
+
+window.addAssetBlock = function() {
+  state.assetBlocks.push({
+    id: "blk_" + Date.now(),
+    name: `Asset Block #${state.assetBlocks.length + 1}`,
+    method: "WDV",
+    rate: 15.0,
+    openGrossYr1: 0,
+    openAccDepYr1: 0,
+    additions: [0, 0, 20, 0, 0, 0, 0],
+    deletions: [0, 0, 0, 0, 0, 0, 0]
+  });
+  saveState();
+  renderCurrentTab();
+  showToast("Added new Fixed Asset block");
+};
+
+window.removeAssetBlock = function(idx) {
+  state.assetBlocks.splice(idx, 1);
+  saveState();
+  renderCurrentTab();
+  showToast("Removed Fixed Asset block");
+};
+
+window.updateAssetBlockMeta = function(idx, key, rawVal) {
+  if (key === "name" || key === "method") {
+    state.assetBlocks[idx][key] = rawVal;
+  } else {
+    state.assetBlocks[idx][key] = parseFloat(rawVal) || 0;
+  }
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateAssetBlockYear = function(idx, field, y, rawVal) {
+  state.assetBlocks[idx][field][y] = parseFloat(rawVal) || 0;
+  saveState();
+  renderCurrentTab();
+};
+
+window.toggleDepOverride = function(y) {
+  state.depOverride[y] = !state.depOverride[y];
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateManualDep = function(y, rawVal) {
+  state.manualDep[y] = Math.round(parseFloat(rawVal) || 0);
+  saveState();
+  renderCurrentTab();
+};
+
+window.selectTaxRegime = function(val) {
+  if (val !== "CUSTOM") {
+    state.meta.taxRate = parseFloat(val) || 25.17;
+  }
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateSalesGrowthPct = function(y, rawVal) {
+  if (y < 1 || y >= 7) return;
+  const pct = parseFloat(rawVal) || 0;
+  const mult = 1 + (pct / 100);
+  state.pnl.domesticSales[y] = +(state.pnl.domesticSales[y - 1] * mult).toFixed(2);
+  state.pnl.exportSales[y]   = +(state.pnl.exportSales[y - 1] * mult).toFixed(2);
+  state.pnl.exciseReturns[y] = +(state.pnl.exciseReturns[y - 1] * mult).toFixed(2);
+  state.pnl.otherOpInc[y]    = +(state.pnl.otherOpInc[y - 1] * mult).toFixed(2);
+  saveState();
+  renderCurrentTab();
+  showToast(`Scaled ${state.years[y].label} sales by ${pct >= 0 ? "+" : ""}${pct}%`);
+};
+
+window.updatePnl = function(field, y, rawVal) {
+  const val = parseFloat(rawVal) || 0;
+  state.pnl[field][y] = val;
+  if (field === "closingStock" && state.meta.autoOpenStock && y + 1 < 7) {
+    state.pnl.openingStock[y + 1] = val;
+  }
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateOpenNwYr1 = function(rawVal) {
+  state.bs.openNetWorthYr1 = parseFloat(rawVal) || 0;
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateCapitalWithdrawal = function(y, rawVal) {
+  state.pnl.dividends[y] = parseFloat(rawVal) || 0;
+  saveState();
+  renderCurrentTab();
+};
+
+window.updateBs = function(field, y, rawVal) {
+  const val = parseFloat(rawVal) || 0;
+  state.bs[field][y] = val;
+  saveState();
+  renderCurrentTab();
+};
+
+window.autoBalanceCash = function(y) {
+  const c = computeModelForState(state);
+  const diff = c.f2.diff[y];
+  state.bs.cashBank[y] = +(state.bs.cashBank[y] - diff).toFixed(2);
+  saveState();
+  renderCurrentTab();
+  showToast(`Balanced ${state.years[y].label} via Cash & Bank`);
+};
+
+window.exportCurrentSheetPdf = function() {
+  const tabTitles = {
+    tl: "Term Loan & Repayment Schedule",
+    odcc: "Overdraft / Cash Credit (OD/CC) Schedule",
+    dep: "Fixed Assets & Depreciation Schedule",
+    form1: "Form I — Operating Statement (Profit & Loss Account)",
+    form2: "Form II — Analysis of Balance Sheet",
+    form34: "Form III & Form IV — Working Capital & MPBF",
+    form5cf: "Form V — Fund Flow & Cash Flow Statement",
+    dscr: "DSCR & Comprehensive Ratio Analysis"
+  };
+
+  document.getElementById("pdfClientName").textContent = state.meta.entityName || "Client / Borrower";
+  document.getElementById("pdfClientMeta").textContent =
+    `${state.meta.constitution}  |  Bank: ${state.meta.bankName}  |  Period: ${state.years[0].label} to ${state.years[6].label}`;
+  document.getElementById("pdfSheetTitle").textContent = tabTitles[currentTab] || "CMA Data Statement";
+  document.getElementById("pdfReportUnit").textContent = `Amounts: ₹ in ${state.meta.unit}`;
+
+  window.print();
+};
+
+window.openProjModal = function() {
+  document.getElementById("projModal").classList.add("open");
+};
+
+window.closeProjModal = function() {
+  document.getElementById("projModal").classList.remove("open");
+};
+
+window.runAutoProject = function() {
+  const gSales  = 1 + (parseFloat(document.getElementById("pSales").value) || 0) / 100;
+  const gDirect = 1 + (parseFloat(document.getElementById("pDirect").value) || 0) / 100;
+  const gSga    = 1 + (parseFloat(document.getElementById("pSga").value) || 0) / 100;
+  const gWc     = 1 + (parseFloat(document.getElementById("pWc").value) || 0) / 100;
+  const capex   = parseFloat(document.getElementById("pCapex").value) || 0;
+  const capexMode = document.getElementById("pCapexBlock").value;
+  const gOdLim  = 1 + (parseFloat(document.getElementById("pOdLim").value) || 0) / 100;
+  const gOdBal  = 1 + (parseFloat(document.getElementById("pOdBal").value) || 0) / 100;
+  const autoCash = document.getElementById("pAutoCash").checked;
+
+  for (let y = 2; y < 7; y++) {
+    state.pnl.domesticSales[y]  = +(state.pnl.domesticSales[y - 1] * gSales).toFixed(2);
+    state.pnl.exportSales[y]    = +(state.pnl.exportSales[y - 1] * gSales).toFixed(2);
+    state.pnl.exciseReturns[y]  = +(state.pnl.exciseReturns[y - 1] * gSales).toFixed(2);
+    state.pnl.otherOpInc[y]     = +(state.pnl.otherOpInc[y - 1] * gSales).toFixed(2);
+
+    state.pnl.openingStock[y]   = +(state.pnl.closingStock[y - 1]).toFixed(2);
+    state.pnl.purchasesRm[y]    = +(state.pnl.purchasesRm[y - 1] * gDirect).toFixed(2);
+    state.pnl.directWagesMfg[y] = +(state.pnl.directWagesMfg[y - 1] * gDirect).toFixed(2);
+    state.pnl.closingStock[y]   = +(state.pnl.closingStock[y - 1] * gWc).toFixed(2);
+
+    state.pnl.sgaExpenses[y]    = +(state.pnl.sgaExpenses[y - 1] * gSga).toFixed(2);
+
+    if (state.assetBlocks && state.assetBlocks.length > 0) {
+      if (capexMode === "ALL_SPLIT") {
+        const each = +(capex / state.assetBlocks.length).toFixed(2);
+        state.assetBlocks.forEach(b => { b.additions[y] = each; });
+      } else {
+        const pmIdx = state.assetBlocks.findIndex(b => /plant|machinery/i.test(b.name));
+        const targetIdx = pmIdx >= 0 ? pmIdx : 0;
+        state.assetBlocks.forEach((b, idx) => { b.additions[y] = idx === targetIdx ? capex : 0; });
+      }
+    }
+
+    state.bs.debtors[y]         = +(state.bs.debtors[y - 1] * gWc).toFixed(2);
+    state.bs.advSuppliers[y]    = +(state.bs.advSuppliers[y - 1] * gWc).toFixed(2);
+    state.bs.otherCurrAssets[y] = +(state.bs.otherCurrAssets[y - 1] * gWc).toFixed(2);
+
+    state.bs.sundryCreditors[y] = +(state.bs.sundryCreditors[y - 1] * gWc).toFixed(2);
+    state.bs.advCustomers[y]    = +(state.bs.advCustomers[y - 1] * gWc).toFixed(2);
+    state.bs.statutoryOther[y]  = +(state.bs.statutoryOther[y - 1] * gWc).toFixed(2);
+
+    state.odccFacilities.forEach(fac => {
+      fac.limits[y] = +(fac.limits[y - 1] * gOdLim).toFixed(2);
+      fac.directBal[y] = +(fac.directBal[y - 1] * gOdBal).toFixed(2);
+    });
+  }
+
+  if (autoCash) {
+    for (let y = 2; y < 7; y++) {
+      const c = computeModelForState(state);
+      const diff = c.f2.diff[y];
+      state.bs.cashBank[y] = +Math.max(2, state.bs.cashBank[y] - diff).toFixed(2);
+    }
+  }
+
+  saveState();
+  closeProjModal();
+  renderCurrentTab();
+  showToast("5-Year Projections applied across all statements!");
+};
+
+window.saveJsonFile = function() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const cleanName = (state.meta.entityName || "CMA_Client").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 28);
+  a.href = url;
+  a.download = `${cleanName}_CMA_Data.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Saved Client CMA JSON file");
+};
+
+window.loadJsonFile = function(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.meta && parsed.pnl && parsed.bs) {
+        state = normalizeLoadedState(parsed);
+        saveState();
+        syncMetaControls();
+        renderCurrentTab();
+        showToast("Loaded Client CMA file into active workspace");
+      } else {
+        showToast("Invalid CMA JSON file format");
+      }
+    } catch {
+      showToast("Could not parse JSON file");
+    }
+  };
+  reader.readAsText(file);
+};
+
+window.resetToSample = function() {
+  state = buildTalliedSampleState();
+  saveState();
+  syncMetaControls();
+  renderCurrentTab();
+  showToast("Reset to Pre-Tallied Sample SME Case Study");
+};
+
+window.exportExcelXml = function() {
+  const c = computeModelForState(state);
+  const yrHeaders = state.years.map(y => `${y.label} (${y.basis})`);
+
+  function xmlEscape(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function makeWorksheet(sheetName, rows) {
+    const allRows = [
+      [`Client: ${state.meta.entityName}`, `Constitution: ${state.meta.constitution}`, `Bank: ${state.meta.bankName}`],
+      [`Particulars (₹ in ${state.meta.unit})`, ...yrHeaders],
+      ...rows
+    ];
+    const xmlRows = allRows.map((r, rIdx) => {
+      const cells = r.map((cell) => {
+        const isNum = typeof cell === "number" && !isNaN(cell);
+        const styleId = rIdx === 1 ? ' ss:StyleID="hdr"' : (isNum ? ' ss:StyleID="num"' : '');
+        const type = isNum ? "Number" : "String";
+        const val = isNum ? cell.toFixed(2) : xmlEscape(cell);
+        return `<Cell${styleId}><Data ss:Type="${type}">${val}</Data></Cell>`;
+      }).join("");
+      return `<Row>${cells}</Row>`;
+    }).join("\n");
+
+    return `
+      <Worksheet ss:Name="${xmlEscape(sheetName)}">
+        <Table>
+          <Column ss:Width="260"/>
+          ${yrHeaders.map(() => `<Column ss:Width="105"/>`).join("")}
+          ${xmlRows}
+        </Table>
+      </Worksheet>
+    `;
+  }
+
+  const sheets = [
+    makeWorksheet("1_Term_Loan", [
+      ["Opening Term Loan Balance", ...c.tlSummary7.map(x => x.opening)],
+      ["Fresh Disbursement", ...c.tlSummary7.map(x => x.disbursement)],
+      ["Principal Repaid", ...c.tlSummary7.map(x => x.principalRepaid)],
+      ["Closing Term Loan Balance", ...c.tlSummary7.map(x => x.closing)],
+      ["Current Liabilities: CMLTD (Next 12M)", ...c.tlSummary7.map(x => x.cmltd)],
+      ["Non-Current Liabilities: Long-Term Debt", ...c.tlSummary7.map(x => x.nonCurrent)],
+      ["Term Loan Interest (Linked to Form I)", ...c.tlSummary7.map(x => x.linkedInterest)]
+    ]),
+    makeWorksheet("2_OD_CC_Schedule", [
+      ["Total Sanctioned OD / CC Limits", ...c.odTotalLimit],
+      ["Closing OD / CC Balance (Linked to Form II)", ...c.odTotalClosing],
+      ["Total OD / CC Interest (Linked to Form I)", ...c.odLinkedInterest]
+    ]),
+    makeWorksheet("3_Depreciation_Schedule", [
+      ["Total Opening Gross Block", ...c.totOpenGross],
+      ["Total Additions / Capex", ...c.totAdditions],
+      ["Total Deletions", ...c.totDeletions],
+      ["Closing Gross Fixed Assets (Linked to Form II)", ...c.totCloseGross],
+      ["Annual Depreciation (Linked to Form I)", ...c.totLinkedDep],
+      ["Closing Accumulated Depreciation (Linked to Form II)", ...c.totCloseAccDep],
+      ["Net Fixed Assets / Closing WDV (Linked to Form II)", ...c.totNetBlock]
+    ]),
+    makeWorksheet("4_Form_I_PnL", [
+      ["Gross Domestic Sales", ...c.f1.domesticSales],
+      ["Export Sales", ...c.f1.exportSales],
+      ["Less: Excise / GST / Returns", ...c.f1.exciseReturns],
+      ["Net Sales", ...c.f1.netSales],
+      ["Other Operating Income", ...c.f1.otherOpInc],
+      ["Total Operating Income", ...c.f1.totalOpInc],
+      ["Opening Stock (Auto-Mapped from Prior Closing Stock)", ...c.f1.openingStock],
+      ["Purchases of Raw Materials", ...c.f1.purchasesRm],
+      ["Direct Wages & Mfg Expenses", ...c.f1.directWagesMfg],
+      ["Less: Closing Stock", ...c.f1.closingStock],
+      ["Cost of Sales", ...c.f1.costOfSales],
+      ["Gross Profit", ...c.f1.grossProfit],
+      ["SG&A Expenses", ...c.f1.sgaExpenses],
+      ["EBITDA / PBDIT", ...c.f1.ebitda],
+      ["Depreciation (Linked)", ...c.f1.depreciation],
+      ["EBIT / PBIT", ...c.f1.ebit],
+      ["Interest on Term Loans", ...c.f1.interestTl],
+      ["Interest on OD / Cash Credit", ...c.f1.interestOdcc],
+      ["Other Bank Charges", ...c.f1.otherBankChg],
+      ["Total Interest", ...c.f1.totalInterest],
+      ["Non-Operating Income", ...c.f1.nonOpIncome],
+      ["Profit Before Tax (PBT)", ...c.f1.pbt],
+      ["Tax Provision", ...c.f1.taxProvision],
+      ["Profit After Tax (PAT)", ...c.f1.pat],
+      ["Dividends / Drawings", ...c.f1.dividends],
+      ["Retained Profit", ...c.f1.retainedPat]
+    ]),
+    makeWorksheet("5_Form_II_BS", [
+      ["Opening Net Worth (Rolled Forward)", ...c.f2.openNetWorth],
+      ["Add: Capital Introduced", ...c.f2.capitalIntroduced],
+      ["Add: Net Profit for the Year (PAT)", ...c.f2.netProfitPat],
+      ["Less: Capital Withdrawal / Drawings", ...c.f2.capitalWithdrawal],
+      ["Closing Net Worth (TNW)", ...c.f2.netWorth],
+      ["Term Loans (Non-Current > 12M)", ...c.f2.tlNonCurrent],
+      ["Unsecured Loans", ...c.f2.unsecuredLoans],
+      ["Deferred Tax Liability", ...c.f2.deferredTax],
+      ["Total Non-Current Liabilities", ...c.f2.totalNonCurrLiab],
+      ["Overdraft / Cash Credit (OD/CC)", ...c.f2.odccClosing],
+      ["Current Maturities of Term Loan (CMLTD)", ...c.f2.cmltd],
+      ["Sundry Creditors", ...c.f2.sundryCreditors],
+      ["Advance from Customers", ...c.f2.advCustomers],
+      ["Statutory & Other Current Liab.", ...c.f2.statutoryOther],
+      ["Provision for Tax", ...c.f2.taxProvisionBs],
+      ["Total Current Liabilities", ...c.f2.totalCurrLiab],
+      ["TOTAL LIABILITIES", ...c.f2.totalLiabilities],
+      ["Gross Fixed Assets", ...c.f2.grossFa],
+      ["Less: Accumulated Depreciation", ...c.f2.accDep],
+      ["Net Fixed Assets", ...c.f2.netFa],
+      ["Capital WIP", ...c.f2.cwip],
+      ["Non-Current Investments", ...c.f2.nonCurrInv],
+      ["Total Non-Current Assets", ...c.f2.totalNonCurrAssets],
+      ["Inventories", ...c.f2.inventory],
+      ["Sundry Debtors", ...c.f2.debtors],
+      ["Cash & Bank Balances", ...c.f2.cashBank],
+      ["Advances to Suppliers", ...c.f2.advSuppliers],
+      ["Other Current Assets", ...c.f2.otherCurrAssets],
+      ["Total Current Assets", ...c.f2.totalCurrAssets],
+      ["TOTAL ASSETS", ...c.f2.totalAssets]
+    ]),
+    makeWorksheet("6_Form_IV_MPBF", [
+      ["Total Current Assets", ...c.f4.totalCa],
+      ["Other Current Liabilities (excl. OD/CC)", ...c.f4.otherClExclBank],
+      ["Working Capital Gap (WCG)", ...c.f4.wcg],
+      ["Actual / Projected NWC", ...c.f4.actualNwc],
+      ["MPBF — Method I (75% of WCG)", ...c.f4.mpbfM1],
+      ["MPBF — Method II (75% of CA - OCL)", ...c.f4.mpbfM2]
+    ]),
+    makeWorksheet("7_Form_V_CashFlow", [
+      ["Total Sources of Long-Term Funds", ...c.f5.totalSources],
+      ["Total Uses of Long-Term Funds", ...c.f5.totalUses],
+      ["Net Long-Term Surplus / (Deficit)", ...c.f5.netSurplus],
+      ["Change in Net Working Capital", ...c.f5.changeNwc],
+      ["Net Cash from Operating Activities", ...c.cf.netOp],
+      ["Net Cash from Investing Activities", ...c.cf.netInv],
+      ["Net Cash from Financing Activities", ...c.cf.netFin]
+    ]),
+    makeWorksheet("8_DSCR_Ratios", [
+      ["Gross Cash Accruals Available", ...c.dscr.accrualsGross],
+      ["Term Loan Debt Service", ...c.dscr.dsTl],
+      ["Gross Debt Service (Incl. OD/CC Int.)", ...c.dscr.dsGross],
+      ["Term Loan DSCR (Times)", ...c.dscr.ratioTl.map(v => v === null ? 0 : v)],
+      ["Gross DSCR (Times)", ...c.dscr.ratioGross.map(v => v === null ? 0 : v)],
+      ["Current Ratio", ...c.ratios.currentRatio],
+      ["Long-Term Debt / Equity", ...c.ratios.ltDebtEquity],
+      ["Total Debt / Equity", ...c.ratios.totDebtEquity],
+      ["TOL / TNW", ...c.ratios.tolTnw],
+      ["Gross Profit Margin (%)", ...c.ratios.gpMargin],
+      ["EBITDA Margin (%)", ...c.ratios.ebitdaMargin],
+      ["Net Profit Margin (%)", ...c.ratios.npMargin],
+      ["ROCE (%)", ...c.ratios.roce]
+    ])
+  ].join("\n");
+
+  const xmlDoc = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0F172A" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style>
+ </Styles>
+ ${sheets}
+</Workbook>`;
+
+  const blob = new Blob([xmlDoc], { type: "application/vnd.ms-excel" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const cleanName = (state.meta.entityName || "CMA_Report").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 28);
+  a.href = url;
+  a.download = `${cleanName}_CMA_7Yrs.xls`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Exported 8-Sheet CMA Workbook (.xls)");
+};
+
+function syncMetaControls() {
+  document.getElementById("metaEntity").value = state.meta.entityName || "";
+  document.getElementById("metaConstitution").value = state.meta.constitution || "Private Limited Company";
+  document.getElementById("metaBank").value = state.meta.bankName || "";
+  document.getElementById("metaStartFy").value = String(state.meta.baseStartFy || 2024);
+  document.getElementById("metaUnit").value = state.meta.unit || "Lakhs";
+}
+
+/* ============================================================================
+   BOOT APPLICATION
+============================================================================ */
+window.addEventListener("DOMContentLoaded", async () => {
+  await initFirebaseBackend();
+
+  try {
+    const savedSession = localStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+      const userObj = JSON.parse(savedSession);
+      if (userObj && userObj.userId && userObj.email) {
+        await establishUserSession(userObj, false);
+        return;
+      }
+    }
+  } catch {}
+
+  // Otherwise show the ClearTax-style Landing Page & Account Registration Gate
+  document.getElementById("landingAuthView").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
